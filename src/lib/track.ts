@@ -49,3 +49,54 @@ export function track(event: string, meta: Meta = {}) {
     () => undefined,
   );
 }
+
+// Measures the visible time spent on one page. Returns a cleanup for route changes.
+// Seconds are stored in `title` of a "time_spent" row, so no schema change is needed.
+export function trackTime(path: string): () => void {
+  const now = () => (document.visibilityState === "visible" ? Date.now() : null);
+  let startedAt = now();
+
+  const flush = () => {
+    if (startedAt === null) return;
+    // Capped so a tab left open and forgotten does not skew the numbers.
+    const ms = Math.min(Date.now() - startedAt, 30 * 60_000);
+    startedAt = null;
+    if (ms < 200 || /^\/(admin|auth)/.test(path) || localStorage.getItem("no_track")) return;
+
+    // Plain fetch with keepalive: the request survives closing the tab.
+    fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/site_events`, {
+      method: "POST",
+      keepalive: true,
+      headers: {
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify({
+        event: "time_spent",
+        path,
+        title: String(Math.ceil(ms / 1000)),
+        visitor_id: visitorId(),
+        device: window.innerWidth < 768 ? "mobile" : "desktop",
+      }),
+    }).catch(() => undefined);
+  };
+
+  const onVisibility = () => {
+    if (document.visibilityState === "hidden") flush();
+    else startedAt ??= Date.now();
+  };
+  const onShow = () => {
+    startedAt ??= now();
+  };
+
+  document.addEventListener("visibilitychange", onVisibility);
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("pageshow", onShow);
+  return () => {
+    flush();
+    document.removeEventListener("visibilitychange", onVisibility);
+    window.removeEventListener("pagehide", flush);
+    window.removeEventListener("pageshow", onShow);
+  };
+}

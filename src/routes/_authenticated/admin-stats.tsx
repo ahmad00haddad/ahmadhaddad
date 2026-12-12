@@ -36,6 +36,138 @@ function tally<T>(rows: T[], key: (row: T) => string | null | undefined) {
   return [...map.entries()].sort((a, b) => b[1] - a[1]);
 }
 
+type Visit = {
+  id: string;
+  start: number;
+  seconds: number | null;
+  pages: string[];
+  source: string | null;
+  device: string | null;
+};
+
+const VISIT_GAP = 30 * 60_000;
+
+// One visit = one visitor's events with no pause longer than 30 minutes.
+function buildVisits(rows: Ev[]): Visit[] {
+  const byVisitor = new Map<string, { from: number; to: number; e: Ev }[]>();
+  rows.forEach((e) => {
+    if (!e.visitor_id) return;
+    const to = Date.parse(e.created_at);
+    // A time_spent row is written when the visitor leaves, so it started earlier.
+    const from = to - (e.event === "time_spent" ? (Number(e.title) || 0) * 1000 : 0);
+    const list = byVisitor.get(e.visitor_id) ?? [];
+    list.push({ from, to, e });
+    byVisitor.set(e.visitor_id, list);
+  });
+
+  const visits: Visit[] = [];
+  byVisitor.forEach((list, visitor) => {
+    list.sort((a, b) => a.to - b.to);
+    let group: typeof list = [];
+    const close = () => {
+      if (group.length === 0) return;
+      const start = Math.min(...group.map((g) => g.from));
+      const timed = group.filter((g) => g.e.event === "time_spent");
+      // Visits recorded before time tracking: first-to-last event is a minimum estimate.
+      const span = Math.round((group[group.length - 1]!.to - start) / 1000);
+      const measured = timed.reduce((sum, g) => sum + (Number(g.e.title) || 0), 0);
+      visits.push({
+        id: visitor + start,
+        start,
+        seconds: timed.length > 0 ? measured : span > 0 ? span : null,
+        pages: [...new Set(group.map((g) => pageName(g.e.path)).filter(Boolean))],
+        source: group.find((g) => g.e.referrer)?.e.referrer ?? null,
+        device: group[0]!.e.device,
+      });
+      group = [];
+    };
+    list.forEach((item) => {
+      const last = group[group.length - 1];
+      if (last && item.from - last.to > VISIT_GAP) close();
+      group.push(item);
+    });
+    close();
+  });
+  return visits.sort((a, b) => b.start - a.start);
+}
+
+function pageName(path: string | null) {
+  return path ? PAGE_NAMES[path] ?? path : "";
+}
+
+function duration(seconds: number | null) {
+  if (seconds === null) return "غير معروف";
+  if (seconds < 60) return `${seconds} ث`;
+  return `${Math.floor(seconds / 60)} د ${seconds % 60} ث`;
+}
+
+const BUCKETS: [string, number][] = [
+  ["خرج بسرعة (أقل من 10 ث)", 10],
+  ["10 – 30 ث", 30],
+  ["30 ث – دقيقتان", 120],
+  ["2 – 5 دقائق", 300],
+  ["أكثر من 5 دقائق", Infinity],
+];
+
+function timeStats(rows: Ev[]) {
+  const visits = buildVisits(rows);
+  const known = visits.map((v) => v.seconds).filter((s): s is number => s !== null).sort((a, b) => a - b);
+  const mid = Math.floor(known.length / 2);
+  const median = known.length === 0 ? null : known.length % 2 ? known[mid]! : Math.round((known[mid - 1]! + known[mid]!) / 2);
+
+  // Average time per page, per visit.
+  const perPage = new Map<string, number>();
+  const perPageVisits = new Map<string, Set<string>>();
+  rows.forEach((e) => {
+    if (e.event !== "time_spent" || !e.path) return;
+    const name = pageName(e.path);
+    perPage.set(name, (perPage.get(name) ?? 0) + (Number(e.title) || 0));
+    const seen = perPageVisits.get(name) ?? new Set<string>();
+    const at = Date.parse(e.created_at);
+    const visit = visits.find((v) => v.id.startsWith(e.visitor_id ?? "") && v.start <= at);
+    seen.add(visit?.id ?? e.created_at);
+    perPageVisits.set(name, seen);
+  });
+
+  return {
+    visits,
+    median,
+    quick: known.length === 0 ? null : Math.round((known.filter((s) => s < 10).length / known.length) * 100),
+    buckets: known.length === 0 ? [] : BUCKETS.map(([label, max], i): [string, number] => [
+      label,
+      known.filter((s) => s < max && s >= (BUCKETS[i - 1]?.[1] ?? 0)).length,
+    ]),
+    pageTimes: [...perPage.entries()]
+      .map(([name, total]): [string, number] => [name, Math.round(total / perPageVisits.get(name)!.size)])
+      .sort((a, b) => b[1] - a[1]),
+  };
+}
+
+function Visits({ visits }: { visits: Visit[] }) {
+  return (
+    <section className="rounded-sm border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-5">
+      <h2 className="mb-4 text-sm font-bold text-[var(--cream)]">آخر الزيارات ومدتها</h2>
+      {visits.length === 0 ? (
+        <p className="text-xs text-[var(--cream)]/50">لا توجد بيانات بعد.</p>
+      ) : (
+        <ul className="space-y-2">
+          {visits.slice(0, 20).map((v) => (
+            <li key={v.id} className="rounded-sm bg-[var(--cream)]/5 px-3 py-2 text-xs text-[var(--cream)]">
+              <div className="flex flex-wrap justify-between gap-2">
+                <span className="text-[var(--cream)]/60">{new Date(v.start).toLocaleString("ar")}</span>
+                <span className="font-bold">{duration(v.seconds)}</span>
+              </div>
+              <div className="mt-1 text-[var(--cream)]/80">
+                {v.source === "direct" ? "رابط مباشر" : v.source || "غير معروف"} · {v.device === "mobile" ? "موبايل" : "كمبيوتر"} · {v.pages.join("، ") || "—"}
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 function Card({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-sm border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-5">
@@ -45,8 +177,8 @@ function Card({ label, value }: { label: string; value: number | string }) {
   );
 }
 
-function Table({ title, rows }: { title: string; rows: [string, number][] }) {
-  const max = rows[0]?.[1] ?? 1;
+function Table({ title, rows, format }: { title: string; rows: [string, number][]; format?: (n: number) => string }) {
+  const max = Math.max(1, ...rows.map((r) => r[1]));
   return (
     <section className="rounded-sm border border-[var(--cream)]/15 bg-[var(--cream)]/5 p-5">
       <h2 className="mb-4 text-sm font-bold text-[var(--cream)]">{title}</h2>
@@ -62,7 +194,7 @@ function Table({ title, rows }: { title: string; rows: [string, number][] }) {
               />
               <span className="relative flex justify-between gap-4">
                 <span className="truncate">{name}</span>
-                <span className="font-bold">{count}</span>
+                <span className="font-bold">{format ? format(count) : count}</span>
               </span>
             </li>
           ))}
@@ -138,16 +270,28 @@ function StatsPage() {
     setRows(null);
     setError(null);
     const since = new Date(Date.now() - days * 86400000).toISOString();
-    (supabase as any)
-      .from("site_events")
-      .select("created_at,event,path,work_id,title,visitor_id,referrer,device")
-      .gte("created_at", since)
-      .order("created_at", { ascending: false })
-      .limit(20000)
-      .then(({ data, error: err }: { data: Ev[] | null; error: { message: string } | null }) => {
-        if (err) setError(err.message);
-        else setRows(data ?? []);
-      });
+    let cancelled = false;
+    void (async () => {
+      // The API returns at most 1000 rows per request, so read in pages.
+      const all: Ev[] = [];
+      while (all.length < 20000) {
+        const { data, error: err } = await (supabase as any)
+          .from("site_events")
+          .select("created_at,event,path,work_id,title,visitor_id,referrer,device")
+          .gte("created_at", since)
+          .order("created_at", { ascending: false })
+          .order("id", { ascending: false })
+          .range(all.length, all.length + 999);
+        if (cancelled) return;
+        if (err) return setError(err.message);
+        if (!data?.length) break;
+        all.push(...(data as Ev[]));
+      }
+      setRows(all);
+    })();
+    return () => {
+      cancelled = true;
+    };
   }, [days]);
 
   const stats = useMemo(() => {
@@ -157,6 +301,7 @@ function StatsPage() {
     const shares = r.filter((e) => e.event === "share");
     const arrivals = r.filter((e) => e.event === "shared_link_visit");
     return {
+      time: timeStats(r),
       views: views.length,
       visitors: new Set(r.map((e) => e.visitor_id).filter(Boolean)).size,
       opens: opens.length,
@@ -220,6 +365,16 @@ function StatsPage() {
               <Card label="مرات المشاركة" value={stats.shares} />
               <Card label="دخول من رابط مشارك" value={stats.arrivals} />
             </div>
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+              <Card label="عدد الزيارات" value={stats.time.visits.length} />
+              <Card label="مدة البقاء المعتادة (الوسيط)" value={duration(stats.time.median)} />
+              <Card label="خرجوا خلال أقل من 10 ثوانٍ" value={stats.time.quick === null ? "—" : `${stats.time.quick}%`} />
+            </div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <Table title="كم بقي الزوار" rows={stats.time.buckets} />
+              <Table title="متوسط وقت التصفح لكل صفحة" rows={stats.time.pageTimes} format={duration} />
+            </div>
+            <Visits visits={stats.time.visits} />
             <Contacts rows={rows} />
             <div className="grid gap-4 md:grid-cols-2">
               <Table title="الرسائل الأكثر قراءة" rows={stats.letters} />
@@ -231,7 +386,7 @@ function StatsPage() {
               <Table title="المشاهدات يوميًا" rows={stats.daily} />
             </div>
             <p className="text-xs text-[var(--cream)]/40">
-              زياراتك أنت لا تُحتسب بعد فتح هذه الصفحة من هذا المتصفح.
+              زياراتك أنت لا تُحتسب بعد فتح هذه الصفحة من هذا المتصفح. الوقت يُحسب فقط والصفحة ظاهرة أمام الزائر. الزيارات الأقدم من إضافة هذه الميزة مدتها تقديرية (حد أدنى) أو غير معروفة.
             </p>
           </div>
         )}

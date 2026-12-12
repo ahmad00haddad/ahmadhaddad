@@ -15,7 +15,7 @@ import { MotionConfig } from "framer-motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import "../i18n";
-import { track } from "../lib/track";
+import { track, trackTime } from "../lib/track";
 import { I18nBoundary } from "../components/I18nBoundary";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
@@ -146,6 +146,7 @@ function RootComponent() {
 
   useEffect(() => {
     track("page_view");
+    return trackTime(pathname);
   }, [pathname]);
 
   return (
