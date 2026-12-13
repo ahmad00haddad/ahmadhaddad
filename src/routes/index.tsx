@@ -80,6 +80,8 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const SHOWREEL_ID = "m2NILzyQTDA";
+
 function HomePage() {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
@@ -87,6 +89,14 @@ function HomePage() {
   const { rows: worksRows, loading: worksLoading } = useContent<WorkRow>("works");
   const { rows: clientsRows } = useContent<{ id: string; name: string; logo_url: string; url?: string | null }>("clients");
   const [openWork, setOpenWork] = useState<WorkRow | null>(null);
+  const [reelOpen, setReelOpen] = useState(false);
+
+  useEffect(() => {
+    if (!reelOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setReelOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [reelOpen]);
   const [marqueeSpeed, setMarqueeSpeed] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);
   
@@ -219,6 +229,13 @@ function HomePage() {
                 <p className="mt-5 max-w-md text-xs leading-relaxed text-[var(--cream)]/90 md:text-sm">
                   {heroSubtitle}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setReelOpen(true)}
+                  className="elastic-press mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--cream)] px-5 py-2.5 text-xs font-bold text-[var(--ink)]"
+                >
+                  <Play className="size-3.5 fill-current" /> {t("home.showreel_cta")}
+                </button>
               </motion.div>
 
               {/* aperture / lens disc with portrait inside */}
@@ -356,6 +373,34 @@ function HomePage() {
               </div>
             </div>
           </motion.aside>
+        </div>
+      </section>
+
+      {/* ============ SHOWREEL ============ */}
+      <section className="border-t border-[var(--cream)]/10 bg-[var(--ink)] py-16 md:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <h2 className="mb-8 text-center text-3xl font-bold text-cream md:text-5xl">
+            {t("home.showreel_title")}
+          </h2>
+          <button
+            type="button"
+            onClick={() => setReelOpen(true)}
+            aria-label={t("home.showreel_cta")}
+            className="elastic-press-soft group relative block aspect-video w-full overflow-hidden rounded-sm border border-[var(--cream)]/15"
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${SHOWREEL_ID}/maxresdefault.jpg`}
+              alt={t("home.showreel_title")}
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+            />
+            <span className="absolute inset-0 grid place-items-center bg-[var(--ink)]/25 transition-colors group-hover:bg-[var(--ink)]/10">
+              <span className="grid size-16 place-items-center rounded-full bg-[var(--cinema)] text-[var(--cream)] md:size-24">
+                <Play className="size-7 fill-current md:size-10" />
+              </span>
+            </span>
+          </button>
         </div>
       </section>
 
@@ -522,6 +567,36 @@ function HomePage() {
           </div>
         </section>
       )}
+
+      <AnimatePresence>
+        {reelOpen && (
+          <motion.div
+            className="fixed inset-0 z-[100] grid place-items-center bg-[var(--ink)]/90 p-4 backdrop-blur-sm sm:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setReelOpen(false)}
+          >
+            <div className="w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+              <button
+                type="button"
+                onClick={() => setReelOpen(false)}
+                aria-label="close"
+                className="elastic-press mb-3 ml-auto grid size-9 place-items-center rounded-full bg-[var(--cream)]/15 text-[var(--cream)]"
+              >
+                <X className="size-4" />
+              </button>
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${SHOWREEL_ID}?autoplay=1&rel=0`}
+                title={t("home.showreel_title")}
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowFullScreen
+                className="aspect-video w-full rounded-sm border-0"
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <AnimatePresence>
 
