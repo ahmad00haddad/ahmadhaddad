@@ -377,31 +377,36 @@ function HomePage() {
       </section>
 
       {/* ============ SHOWREEL ============ */}
-      <section className="bg-[var(--ink)] py-6 md:py-10">
-        <button
-          type="button"
-          onClick={() => setReelOpen(true)}
-          aria-label={t("home.showreel_cta")}
-          className="group relative mx-auto block w-full max-w-[1500px] overflow-hidden"
-        >
-          <img
-            src="/showreel.webp"
-            alt={t("home.showreel_title")}
-            width={2000}
-            height={831}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
-          />
-          {/* Fade every edge into the page background. */}
-          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,var(--ink),transparent_22%,transparent_70%,var(--ink))]" />
-          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--ink),transparent_9%,transparent_91%,var(--ink))]" />
-          <span className="absolute inset-x-0 bottom-[6%] grid place-items-center">
-            <span className="grid size-9 place-items-center rounded-full border border-[var(--cream)]/60 text-[var(--cream)] transition-colors group-hover:border-[var(--cinema)] group-hover:bg-[var(--cinema)] md:size-14">
-              <Play className="size-3.5 fill-current md:size-5" />
-            </span>
+      <section className="bg-[var(--ink)] px-6 py-16 text-center">
+        <div className="mx-auto max-w-xl">
+          <span dir="ltr" className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--cinema)]">
+            — Showreel —
           </span>
-        </button>
+          <button
+            type="button"
+            onClick={() => setReelOpen(true)}
+            aria-label={t("home.showreel_cta")}
+            className="group mt-5 block w-full"
+          >
+            <span className="relative block overflow-hidden rounded-sm">
+              <img
+                src="/showreel.webp"
+                alt={t("home.showreel_title")}
+                width={2000}
+                height={831}
+                loading="lazy"
+                decoding="async"
+                className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
+              />
+              {/* Soft edges so the frame sits in the page background. */}
+              <span className="pointer-events-none absolute inset-0 shadow-[inset_0_0_28px_8px_var(--ink)]" />
+            </span>
+            <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[var(--cream)] transition-colors group-hover:text-[var(--cinema)]">
+              <Play className="size-3 fill-current" /> {t("home.showreel_cta")}
+              <span className="opacity-50" dir="ltr">· 1:01</span>
+            </span>
+          </button>
+        </div>
       </section>
 
       {/* ============ STATS STRIP ============ */}
