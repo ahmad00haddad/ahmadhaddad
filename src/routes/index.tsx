@@ -377,31 +377,31 @@ function HomePage() {
       </section>
 
       {/* ============ SHOWREEL ============ */}
-      <section className="border-t border-[var(--cream)]/10 bg-[var(--ink)] py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
-          <h2 className="mb-8 text-center text-3xl font-bold text-cream md:text-5xl">
-            {t("home.showreel_title")}
-          </h2>
-          <button
-            type="button"
-            onClick={() => setReelOpen(true)}
-            aria-label={t("home.showreel_cta")}
-            className="elastic-press-soft group relative block aspect-video w-full overflow-hidden rounded-sm border border-[var(--cream)]/15"
-          >
-            <img
-              src={`https://i.ytimg.com/vi/${SHOWREEL_ID}/maxresdefault.jpg`}
-              alt={t("home.showreel_title")}
-              loading="lazy"
-              decoding="async"
-              className="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
-            <span className="absolute inset-0 grid place-items-center bg-[var(--ink)]/25 transition-colors group-hover:bg-[var(--ink)]/10">
-              <span className="grid size-16 place-items-center rounded-full bg-[var(--cinema)] text-[var(--cream)] md:size-24">
-                <Play className="size-7 fill-current md:size-10" />
-              </span>
+      <section className="bg-[var(--ink)] py-6 md:py-10">
+        <button
+          type="button"
+          onClick={() => setReelOpen(true)}
+          aria-label={t("home.showreel_cta")}
+          className="group relative mx-auto block w-full max-w-[1500px] overflow-hidden"
+        >
+          <img
+            src="/showreel.webp"
+            alt={t("home.showreel_title")}
+            width={2000}
+            height={831}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.02]"
+          />
+          {/* Fade every edge into the page background. */}
+          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,var(--ink),transparent_22%,transparent_70%,var(--ink))]" />
+          <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--ink),transparent_9%,transparent_91%,var(--ink))]" />
+          <span className="absolute inset-x-0 bottom-[6%] grid place-items-center">
+            <span className="grid size-9 place-items-center rounded-full border border-[var(--cream)]/60 text-[var(--cream)] transition-colors group-hover:border-[var(--cinema)] group-hover:bg-[var(--cinema)] md:size-14">
+              <Play className="size-3.5 fill-current md:size-5" />
             </span>
-          </button>
-        </div>
+          </span>
+        </button>
       </section>
 
       {/* ============ STATS STRIP ============ */}
