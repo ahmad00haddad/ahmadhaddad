@@ -21,7 +21,10 @@ export function I18nBoundary({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     applyDir(isEnglishPage ? "en" : i18n.language);
-    if (mounted) window.localStorage.setItem(LANG_STORAGE_KEY, i18n.language);
+    if (mounted) {
+      window.localStorage.setItem(LANG_STORAGE_KEY, i18n.language);
+      document.documentElement.classList.remove("lang-pending");
+    }
   }, [i18n.language, mounted, isEnglishPage]);
 
   // A separate instance keeps English out of the shared one, which serves other requests on the server.

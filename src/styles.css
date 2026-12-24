@@ -1,6 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "./fonts.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -37,10 +38,10 @@
   --color-cinema: var(--cinema);
   --color-ink: var(--ink);
 
-  --font-display: "Anton", "Bebas Neue", "Tajawal", sans-serif;
-  --font-sans: "Inter", "Tajawal", sans-serif;
-  --font-arabic: "Rakkas", "Tajawal", serif;
-  --font-arabic-body: "Tajawal", sans-serif;
+  --font-display: "Anton", "Tajawal", "Tajawal Fallback", sans-serif;
+  --font-sans: "Inter", "Inter Fallback", "Tajawal", "Tajawal Fallback", sans-serif;
+  --font-arabic: "Rakkas", "Tajawal", "Tajawal Fallback", serif;
+  --font-arabic-body: "Tajawal", "Tajawal Fallback", sans-serif;
 }
 
 :root {
@@ -108,7 +109,11 @@
     font-family: var(--font-display);
     letter-spacing: 0.005em;
     text-transform: uppercase;
+    /* Anton has one weight; a browser-faked bold makes the letters collide. */
+    font-synthesis-weight: none;
   }
+  /* Set in __root.tsx for visitors who saved English, removed by I18nBoundary. */
+  html.lang-pending body { visibility: hidden; }
   ::selection { background: var(--cinema); color: var(--cream); }
 }
 

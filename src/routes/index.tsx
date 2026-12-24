@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { motion, useInView, animate, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
   Film,
@@ -19,6 +19,7 @@ import { jsonLd, pageHead, personSchema, showreelSchema, websiteSchema } from "@
 import { loadForSsr } from "@/lib/ssr-content";
 import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
+import { PhotoLightbox } from "@/components/PhotoLightbox";
 
 
 function LogoItem({ c }: { c: any }) {
@@ -93,6 +94,12 @@ function HomePage() {
   const { rows: worksRows, loading: worksLoading } = useContent<WorkRow>("works", { publishedOnly: true, initial: ssr.works });
   const { rows: clientsRows } = useContent<ClientRow>("clients", { publishedOnly: true, initial: ssr.clients });
   const [openWork, setOpenWork] = useState<WorkRow | null>(null);
+  const [openPhoto, setOpenPhoto] = useState<WorkRow | null>(null);
+  const closePhoto = useCallback(() => setOpenPhoto(null), []);
+  const isLetter = (w: WorkRow) => {
+    const d = isAr ? w.description || "" : w.description_en || w.description || "";
+    return !w.external_url && !w.video_url && d.trim().length > 80;
+  };
   const [reelOpen, setReelOpen] = useState(false);
 
   useEffect(() => {
@@ -225,7 +232,7 @@ function HomePage() {
                   className={
                     isAr
                       ? "font-arabic text-[clamp(3rem,8vw,7rem)] leading-[0.95] tracking-tight"
-                      : "font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.9] tracking-tight"
+                      : "font-display text-[clamp(2rem,11vw,3rem)] font-bold leading-none md:text-[5.5vw] lg:text-[clamp(2.5rem,calc(7.5vw-2.2rem),7rem)]"
                   }
                 >
                   <span className="mb-3 block text-[clamp(1.1rem,2.2vw,1.75rem)] leading-tight tracking-normal">
@@ -286,7 +293,7 @@ function HomePage() {
               className={
                 isAr
                   ? "font-arabic text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] text-[var(--cream)]"
-                  : "font-display text-[clamp(2.2rem,7vw,6rem)] font-bold leading-[0.88] tracking-tight text-[var(--cream)]"
+                  : "font-display text-[clamp(2.2rem,7vw,6rem)] font-bold leading-none text-[var(--cream)]"
               }
             >
               {(isAr ? settings.hero.big_a_ar : settings.hero.big_a_en) || t("home.hero_big_a")}
@@ -470,8 +477,6 @@ function HomePage() {
               )
               : previewWorks.map((w: WorkRow, i: number) => {
                   const title = (isAr ? w.title : w.title_en || w.title) || "";
-                  const desc = isAr ? (w.description || "") : (w.description_en || w.description || "");
-                  const hasLetter = !w.external_url && !w.video_url && desc.trim().length > 80;
                   const card = (
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
@@ -490,10 +495,22 @@ function HomePage() {
                         className="size-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-cinema/90 via-cinema/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                      {hasLetter && (
-                        <div className="absolute right-3 top-3 z-[2] rounded-full border border-cream/30 bg-[var(--ink)]/70 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.25em] text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                      {!w.external_url && (
+                        <button
+                          type="button"
+                          onClick={() => setOpenPhoto(w)}
+                          aria-label={isAr ? `افتح الصورة: ${title}` : `Open photo: ${title}`}
+                          className="absolute inset-0 z-[1] cursor-zoom-in"
+                        />
+                      )}
+                      {isLetter(w) && (
+                        <button
+                          type="button"
+                          onClick={() => setOpenWork(w)}
+                          className="elastic-press absolute right-3 top-3 z-[2] rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[11px] font-bold text-cream hover:border-cinema hover:bg-cinema"
+                        >
                           {isAr ? "اقرأ الرسالة" : "Read the letter"}
-                        </div>
+                        </button>
                       )}
                       {title && (
                         <div className="absolute inset-x-0 bottom-0 p-4 text-cream opacity-0 translate-y-2 transition-all group-hover:opacity-100 group-hover:translate-y-0">
@@ -504,8 +521,6 @@ function HomePage() {
                   );
                   return w.external_url ? (
                     <a key={w.id} href={w.external_url} target="_blank" rel="noreferrer" className="elastic-press-soft">{card}</a>
-                  ) : hasLetter ? (
-                    <button key={w.id} type="button" onClick={() => setOpenWork(w)} className="text-right elastic-press-soft">{card}</button>
                   ) : (
                     <div key={w.id}>{card}</div>
                   );
@@ -609,6 +624,20 @@ function HomePage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <PhotoLightbox
+        photo={openPhoto && { src: openPhoto.image_url, title: (isAr ? openPhoto.title : openPhoto.title_en || openPhoto.title) || "" }}
+        isAr={isAr}
+        onClose={closePhoto}
+        onReadLetter={
+          openPhoto && isLetter(openPhoto)
+            ? () => {
+                setOpenPhoto(null);
+                setOpenWork(openPhoto);
+              }
+            : undefined
+        }
+      />
 
       <AnimatePresence>
 

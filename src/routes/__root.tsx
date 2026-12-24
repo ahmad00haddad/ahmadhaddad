@@ -13,8 +13,15 @@ import { useEffect, type ReactNode } from "react";
 import { MotionConfig } from "framer-motion";
 
 import appCss from "../styles.css?url";
+import antonLatin from "../assets/fonts/anton-latin.woff2?url";
+import interLatin from "../assets/fonts/inter-latin.woff2?url";
+import rakkasArabic from "../assets/fonts/rakkas-arabic.woff2?url";
+import rakkasLatin from "../assets/fonts/rakkas-latin.woff2?url";
+import tajawalArabic from "../assets/fonts/tajawal-400-arabic.woff2?url";
+import tajawalLatin from "../assets/fonts/tajawal-400-latin.woff2?url";
+import tajawalBoldArabic from "../assets/fonts/tajawal-700-arabic.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import "../i18n";
+import { LANG_STORAGE_KEY } from "../i18n";
 import { loadForSsr } from "../lib/ssr-content";
 import { track, trackTime } from "../lib/track";
 import { I18nBoundary } from "../components/I18nBoundary";
@@ -106,6 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "Ahmad Haddad" },
     ],
     scripts: [
+      { children: LANG_PENDING_SCRIPT },
       {
         children: `if(!/^\\/(admin|auth)/.test(location.pathname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zivgnisje0");}`,
       },
@@ -113,12 +121,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
       { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700;900&family=Rakkas&display=swap",
-      },
     ],
   }),
   shellComponent: RootShell,
@@ -127,11 +129,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+// Fonts visible on first paint, fetched before the stylesheet asks for them.
+const ARABIC_FONTS = [rakkasArabic, rakkasLatin, tajawalArabic, tajawalLatin, tajawalBoldArabic];
+const ENGLISH_PAGE_FONTS = [rakkasLatin, interLatin];
+const SAVED_ENGLISH_FONTS = [antonLatin, interLatin];
+
+// Pages are served in Arabic. A visitor who saved English would see Arabic text and fonts first,
+// so the page stays hidden until I18nBoundary switches it (3s limit in case scripts fail).
+const LANG_PENDING_SCRIPT = `try{if(localStorage.getItem("${LANG_STORAGE_KEY}")==="en"&&!/^\\/en\\/?$/.test(location.pathname)){var d=document.documentElement;d.classList.add("lang-pending");setTimeout(function(){d.classList.remove("lang-pending")},3000);${JSON.stringify(SAVED_ENGLISH_FONTS)}.forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href=h;document.head.appendChild(l)})}}catch(e){}`;
+
 function RootShell({ children }: { children: ReactNode }) {
   const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });
   return (
-    <html lang={isEnglishPage ? "en" : "ar"} dir={isEnglishPage ? "ltr" : "rtl"}>
+    <html lang={isEnglishPage ? "en" : "ar"} dir={isEnglishPage ? "ltr" : "rtl"} suppressHydrationWarning>
       <head>
+        {(isEnglishPage ? ENGLISH_PAGE_FONTS : ARABIC_FONTS).map((href) => (
+          <link key={href} rel="preload" as="font" type="font/woff2" href={href} crossOrigin="anonymous" />
+        ))}
         <HeadContent />
       </head>
       <body>

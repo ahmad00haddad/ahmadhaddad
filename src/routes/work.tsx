@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Instagram, Youtube, ExternalLink, Play, X, Camera, Share2, Check } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
+import { PhotoLightbox } from "@/components/PhotoLightbox";
 import { useContent } from "@/lib/use-settings";
 import { pageHead } from "@/lib/seo";
 import { loadForSsr } from "@/lib/ssr-content";
@@ -56,6 +57,8 @@ function WorkPage() {
   const isAr = i18n.language === "ar";
   const [tab, setTab] = useState<Tab>("all");
   const [openWork, setOpenWork] = useState<Work | null>(null);
+  const [openPhoto, setOpenPhoto] = useState<Work | null>(null);
+  const closePhoto = useCallback(() => setOpenPhoto(null), []);
   const [gearOpen, setGearOpen] = useState<string | null>(null);
   const [showHint, setShowHint] = useState<string | null>(null);
   const [equipment, setEquipment] = useState<Record<string, Equipment[]>>({});
@@ -198,10 +201,9 @@ function WorkPage() {
           className="grid gap-4 grid-cols-2 md:grid-cols-4 auto-rows-[250px] md:auto-rows-[340px]"
         >
           {items.map((w, i) => {
-            const desc = isAr ? (w.description || "") : (w.description_en || w.description || "");
-            const hasLetter = !w.external_url && !w.video_url && desc.trim().length > 80;
-            const interactive = Boolean(w.external_url || w.video_url || hasLetter);
-            
+            const link = w.external_url || w.video_url;
+            const title = (isAr ? w.title : w.title_en || w.title) || "";
+
             // Bento Box Pattern exactly matching the screenshot
             // Pattern repeats every 7 items:
             // 0: 1 col, 1: 1 col, 2: 2 cols (Row 1)
@@ -211,23 +213,14 @@ function WorkPage() {
             if (mod === 2) {
               bentoClass = "col-span-2 md:col-span-2 md:row-span-1";
             }
-            const Wrapper = (props: any) =>
-              w.external_url || w.video_url ? (
-                <a
-                  href={w.external_url || w.video_url!}
-                  target="_blank"
-                  rel="noreferrer"
-                  {...props}
-                />
-              ) : hasLetter ? (
-                <button type="button" onClick={() => openLetter(w)} {...props} />
-              ) : (
-                <div {...props} />
-              );
+            // A plain tag, not an inline component: that would remount every image on each render.
+            const Wrapper: any = link ? "a" : "div";
+            const linkProps = link ? { href: link, target: "_blank", rel: "noreferrer" } : {};
             return (
               <div key={w.id} id={`work-${w.id}`} className={`relative ${bentoClass}`}>
               <Wrapper
-                className={`group relative block size-full overflow-hidden rounded-sm text-right ${interactive ? "elastic-press-soft" : ""}`}
+                {...linkProps}
+                className="elastic-press-soft group relative block size-full overflow-hidden rounded-sm text-right"
               >
                 <ElasticImage
                   src={w.image_url}
@@ -244,16 +237,28 @@ function WorkPage() {
                     </span>
                   </div>
                 )}
-                {hasLetter && (
-                  <div className="absolute right-3 top-3 z-[2] rounded-full border border-cream/30 bg-[var(--ink)]/70 px-3 py-1 text-[9px] font-bold uppercase tracking-[0.25em] text-cream opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
-                    {isAr ? "اقرأ الرسالة" : "Read the letter"}
-                  </div>
+                {!link && (
+                  <button
+                    type="button"
+                    onClick={() => setOpenPhoto(w)}
+                    aria-label={isAr ? `افتح الصورة: ${title}` : `Open photo: ${title}`}
+                    className="absolute inset-0 z-[2] cursor-zoom-in"
+                  />
                 )}
-                <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] p-5 text-cream">
                   <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-cinema">
                     {w.category}
                   </span>
-                  <h3 className="mt-1 font-arabic text-xl">{isAr ? w.title : (w.title_en || w.title)}</h3>
+                  <h3 className="mt-1 font-arabic text-xl">{title}</h3>
+                  {isLetter(w) && (
+                    <button
+                      type="button"
+                      onClick={() => openLetter(w)}
+                      className="elastic-press pointer-events-auto mt-3 rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[11px] font-bold text-cream hover:border-cinema hover:bg-cinema"
+                    >
+                      {isAr ? "اقرأ الرسالة" : "Read the letter"}
+                    </button>
+                  )}
                 </div>
                 {/* Equipment gear button */}
                 {equipment[w.id] && equipment[w.id].length > 0 && (
@@ -461,6 +466,20 @@ function WorkPage() {
           </Magnetic>
         </section>
       </div>
+
+      <PhotoLightbox
+        photo={openPhoto && { src: openPhoto.image_url, title: (isAr ? openPhoto.title : openPhoto.title_en || openPhoto.title) || "" }}
+        isAr={isAr}
+        onClose={closePhoto}
+        onReadLetter={
+          openPhoto && isLetter(openPhoto)
+            ? () => {
+                setOpenPhoto(null);
+                openLetter(openPhoto);
+              }
+            : undefined
+        }
+      />
 
       <AnimatePresence>
         {openWork && (

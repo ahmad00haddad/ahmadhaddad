@@ -22,18 +22,22 @@ export function Header() {
   const brandEn = settings.brand.name_en || "Haddad";
   const [open, setOpen] = useState(false);
   const [isPill, setIsPill] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { scrollY } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
-    if (latest > 120 && !open) {
-      setIsPill(true);
-    } else {
-      setIsPill(false);
-    }
+    setIsScrolled(latest > 4);
+    // Two thresholds, so resting near one of them cannot toggle the header back and forth.
+    setIsPill((pill) => !open && latest > (pill ? 80 : 120));
   });
 
+  // Fixed height: shrinking to the pill must not move the page, or scrolling flickers.
   return (
-    <header className="sticky top-0 z-50 flex justify-center w-full px-0 pt-0 md:pt-2 pointer-events-none">
+    <header
+      className={`sticky top-0 z-50 flex h-[68px] items-start justify-center w-full md:h-20 px-0 pt-0 md:pt-2 pointer-events-none transition-colors duration-200 ${
+        isScrolled && !isPill ? "bg-[var(--surface-deep)]/95 backdrop-blur-md" : ""
+      }`}
+    >
       <motion.div
         layout
         transition={{ type: "spring", stiffness: 400, damping: 30 }}
@@ -80,7 +84,7 @@ export function Header() {
               animate={{ opacity: 1, filter: "blur(0px)" }}
               exit={{ opacity: 0, filter: "blur(4px)" }}
               transition={{ duration: 0.2 }}
-              className="hidden items-center gap-7 md:flex whitespace-nowrap"
+              className="hidden items-center gap-7 lg:flex whitespace-nowrap"
             >
               {navItems.map((item) => (
                 <Link
@@ -99,7 +103,7 @@ export function Header() {
         </AnimatePresence>
 
         <button
-          className="elastic-press md:hidden shrink-0"
+          className="elastic-press lg:hidden shrink-0"
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -118,7 +122,7 @@ export function Header() {
               y: { type: "spring", stiffness: 380, damping: 26 },
               scale: { type: "spring", stiffness: 380, damping: 26 },
             }}
-            className="absolute left-2 right-2 top-20 flex flex-col gap-1 rounded-sm border border-border bg-[var(--surface-deep)] px-6 py-4 shadow-2xl md:hidden pointer-events-auto"
+            className="absolute left-2 right-2 top-20 flex flex-col gap-1 rounded-sm border border-border bg-[var(--surface-deep)] px-6 py-4 shadow-2xl lg:hidden pointer-events-auto"
           >
             {navItems.map((item) => (
               <Link
