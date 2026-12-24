@@ -7,7 +7,7 @@ import { ADMIN_EMAIL, ensureAdminUser } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
-    meta: [{ title: "تسجيل دخول الأدمن — أحمد حدّاد" }],
+    meta: [{ title: "تسجيل دخول الأدمن — أحمد حدّاد" }, { name: "robots", content: "noindex" }],
   }),
   component: AuthPage,
 });

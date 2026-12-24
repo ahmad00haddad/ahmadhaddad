@@ -11,11 +11,13 @@ export function PageHero({
   title,
   subtitle,
   children,
+  dir = "rtl",
 }: {
   kicker?: string;
   title: ReactNode;
   subtitle?: ReactNode;
   children?: ReactNode;
+  dir?: "rtl" | "ltr";
 }) {
   const { settings } = useSettings();
   const { i18n } = useTranslation();
@@ -26,7 +28,7 @@ export function PageHero({
     : "HADDAD · CINEMATOGRAPHER";
 
   return (
-    <section dir="rtl" className="bg-[var(--ink)] p-3 md:p-4">
+    <section dir={dir} className="bg-[var(--ink)] p-3 md:p-4">
       <div
         className="relative overflow-hidden rounded-sm"
         style={{ backgroundColor: "var(--cinema)" }}

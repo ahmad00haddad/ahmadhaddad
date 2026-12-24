@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useState, useCallback } from "react";
+import { getRouteApi } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
 
 export type Brand = {
@@ -124,24 +125,39 @@ function writeSettingsCache(raw: Record<string, any>) {
   try { localStorage.setItem(SETTINGS_CACHE_KEY, JSON.stringify(raw)); } catch {}
 }
 
+function mergeSettings(rows: { key: string; value: any }[]): AllSettings {
+  const merged = { ...DEFAULTS };
+  rows.forEach((r) => {
+    (merged as any)[r.key] = { ...(DEFAULTS as any)[r.key], ...r.value };
+  });
+  return merged;
+}
+
+const rootRoute = getRouteApi("__root__");
+
 export function useSettings(enableRealtime: boolean = false) {
   // Match SSR during hydration, then restore the cache before the browser paints.
-  const [settings, setSettings] = useState<AllSettings>(DEFAULTS);
-  const [loading, setLoading] = useState(true);
+  const ssrRows = rootRoute.useLoaderData()?.settings ?? null;
+  const [settings, setSettings] = useState<AllSettings>(() => (ssrRows ? mergeSettings(ssrRows) : DEFAULTS));
+  // The admin form (realtime) still waits for its own fresh load.
+  const [loading, setLoading] = useState(enableRealtime || !ssrRows);
 
   useIsomorphicLayoutEffect(() => {
-    setSettings(readSettingsCache());
+    if (!ssrRows) setSettings(readSettingsCache());
   }, []);
 
   const load = useCallback(async () => {
-    const { data } = await supabase.from("site_settings").select("key,value");
-    const merged = { ...DEFAULTS };
+    const { data, error } = await supabase.from("site_settings").select("key,value");
+    if (error || !data) {
+      // Keep what is on screen instead of replacing it with defaults.
+      setLoading(false);
+      return;
+    }
     const raw: Record<string, any> = {};
-    (data ?? []).forEach((r: any) => {
-      (merged as any)[r.key] = { ...(DEFAULTS as any)[r.key], ...r.value };
+    data.forEach((r: any) => {
       raw[r.key] = r.value;
     });
-    setSettings(merged);
+    setSettings(mergeSettings(data));
     setLoading(false);
     writeSettingsCache(raw);
   }, []);
@@ -176,7 +192,7 @@ export function useSettings(enableRealtime: boolean = false) {
 /** Live list of rows from a content table — auto-refreshes via realtime. */
 export function useContent<T = any>(
   table: "services" | "works" | "testimonials" | "clients",
-  opts: { publishedOnly?: boolean; enableRealtime?: boolean } = { publishedOnly: true, enableRealtime: false },
+  opts: { publishedOnly?: boolean; enableRealtime?: boolean; initial?: T[] | null } = { publishedOnly: true, enableRealtime: false },
 ) {
   const cacheKey = `content_cache_${table}_${opts.publishedOnly ? "pub" : "all"}_v1`;
   const readCache = (): T[] => {
@@ -187,18 +203,23 @@ export function useContent<T = any>(
     } catch { return []; }
   };
 
-  const [rows, setRows] = useState<T[]>([]);
-  const [loading, setLoading] = useState(true);
+  const initial = opts.initial ?? null;
+  const [rows, setRows] = useState<T[]>(initial ?? []);
+  const [loading, setLoading] = useState(!initial);
 
   useIsomorphicLayoutEffect(() => {
-    setRows(readCache());
+    if (!initial) setRows(readCache());
   }, [cacheKey]);
 
   const load = useCallback(async () => {
     let q = supabase.from(table).select("*").order("sort_order").order("created_at", { ascending: false });
     if (opts.publishedOnly) q = q.eq("published", true);
-    const { data } = await q;
-    const next = (data ?? []) as T[];
+    const { data, error } = await q;
+    if (error || !data) {
+      setLoading(false);
+      return;
+    }
+    const next = data as T[];
     setRows(next);
     setLoading(false);
     if (typeof window !== "undefined") {

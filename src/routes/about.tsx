@@ -5,6 +5,8 @@ import { useEffect, useState, useRef } from "react";
 import { Download, ExternalLink, Loader2, FileText, Film } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ElasticImage } from "@/components/ElasticImage";
+import { ProfileFacts } from "@/components/ProfileFacts";
+import { jsonLd, pageHead, personSchema, profilePageSchema, websiteSchema } from "@/lib/seo";
 import { useSettings } from "@/lib/use-settings";
 import type { ReactNode } from "react";
 
@@ -201,14 +203,13 @@ function Chapter({
 
 export const Route = createFileRoute("/about")({
   head: () => ({
-    meta: [
-      { title: "نبذة عني — أحمد حدّاد" },
-      { name: "description", content: "رحلة أحمد حدّاد في عالم التصوير والسينما — من 2014 إلى اليوم." },
-      { property: "og:title", content: "نبذة عن أحمد حدّاد" },
-      { property: "og:description", content: "مصور سينمائي وصانع أفلام من الأردن." },
-      { property: "og:url", content: "https://ahmadhaddad.lovable.app/about" },
-    ],
-    links: [{ rel: "canonical", href: "https://ahmadhaddad.lovable.app/about" }],
+    ...pageHead({
+      path: "/about",
+      title: "من هو أحمد حدّاد؟ مدير تصوير ومخرج سينمائي أردني",
+      description:
+        "نبذة عن أحمد حداد، مدير تصوير ومخرج ومصور سينمائي من إربد، الأردن: مسيرته منذ 2014، جوائزه، ورؤيته في السينما.",
+    }),
+    scripts: [jsonLd(personSchema("ar"), websiteSchema, profilePageSchema("/about", "ar"))],
   }),
   component: AboutPage,
 });
@@ -332,6 +333,8 @@ function AboutPage() {
               <TypewriterBlock paras={paras4} className="mx-auto mt-6 max-w-2xl text-[15px] leading-loose opacity-95 md:text-base text-center" />
             </div>
           </motion.section>
+
+          <ProfileFacts lang={isAr ? "ar" : "en"} />
 
           {/* CV — compact vintage card */}
           <motion.section

@@ -20,6 +20,15 @@ if (!i18n.isInitialized) {
   });
 }
 
+/** Always-English instance for the /en page. */
+export const enI18n = i18n.createInstance();
+enI18n.init({
+  resources: { en: { translation: en } },
+  lng: "en",
+  fallbackLng: "en",
+  interpolation: { escapeValue: false },
+});
+
 export function applyDir(lang: string) {
   if (typeof document === "undefined") return;
   const dir = lang === "ar" ? "rtl" : "ltr";

@@ -15,6 +15,7 @@ import { MotionConfig } from "framer-motion";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import "../i18n";
+import { loadForSsr } from "../lib/ssr-content";
 import { track, trackTime } from "../lib/track";
 import { I18nBoundary } from "../components/I18nBoundary";
 import { Header } from "../components/Header";
@@ -82,6 +83,8 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: async () => ({ settings: await loadForSsr<{ key: string; value: any }>("site_settings") }),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -100,8 +103,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Ahmad Haddad - Cinematographer" },
-      { name: "twitter:description", content: "أعمال سينمائية، إعلانات، تصوير فوتوغراف، وتلوين سينمائي." },
       { property: "og:site_name", content: "Ahmad Haddad" },
     ],
     scripts: [
@@ -127,8 +128,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });
   return (
-    <html lang="ar" dir="rtl">
+    <html lang={isEnglishPage ? "en" : "ar"} dir={isEnglishPage ? "ltr" : "rtl"}>
       <head>
         <HeadContent />
       </head>

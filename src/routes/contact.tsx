@@ -5,22 +5,18 @@ import { Mail, Phone, MapPin, Instagram, Linkedin, Youtube, Facebook, Send } fro
 import { PageHero } from "@/components/PageHero";
 import { Magnetic } from "@/components/MagneticButton";
 import { useSettings } from "@/lib/use-settings";
+import { EMAIL, PHONE } from "@/lib/profile";
+import { pageHead } from "@/lib/seo";
 import { track } from "@/lib/track";
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "تواصل — أحمد حدّاد" },
-      {
-        name: "description",
-        content: "تواصل مع أحمد حدّاد للتعاون في المشاريع السينمائية والتصوير.",
-      },
-      { property: "og:title", content: "تواصل مع أحمد حدّاد" },
-      { property: "og:description", content: "للتعاون والمشاريع الإنتاجية." },
-      { property: "og:url", content: "https://ahmadhaddad.lovable.app/contact" },
-    ],
-    links: [{ rel: "canonical", href: "https://ahmadhaddad.lovable.app/contact" }],
-  }),
+  head: () =>
+    pageHead({
+      path: "/contact",
+      title: "تواصل مع أحمد حدّاد | مدير تصوير ومخرج في إربد، الأردن",
+      description:
+        "تواصل مع أحمد حداد، مدير تصوير ومخرج ومصور سينمائي في إربد، الأردن، لمشاريع الأفلام والوثائقيات والإعلانات.",
+    }),
   component: ContactPage,
 });
 
@@ -29,8 +25,8 @@ function ContactPage() {
   const isAr = i18n.language === "ar";
   const { settings } = useSettings();
   const c = settings.contact;
-  const emailTo = c.email || "ahmad00haddad@gmail.com";
-  const phone = c.phone || "+962 79 925 6345";
+  const emailTo = c.email || EMAIL;
+  const phone = c.phone || PHONE;
   const city = (isAr ? c.city_ar : c.city_en) || t("contact.address");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
 

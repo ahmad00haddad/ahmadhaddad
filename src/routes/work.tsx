@@ -7,30 +7,23 @@ import { PageHero } from "@/components/PageHero";
 import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
 import { useContent } from "@/lib/use-settings";
+import { pageHead } from "@/lib/seo";
+import { loadForSsr } from "@/lib/ssr-content";
 import { track } from "@/lib/track";
 import { supabase } from "@/integrations/supabase/client";
-import filmSet from "@/assets/film-set.jpg";
-import journey from "@/assets/journey.jpg";
-import lens from "@/assets/camera-lens.jpg";
-import heroImg from "@/assets/ahmad-hero.jpg";
 
 export const Route = createFileRoute("/work")({
   validateSearch: (search: Record<string, unknown>): { work?: string } => ({
     work: typeof search.work === "string" && search.work ? search.work : undefined,
   }),
-  head: () => ({
-    meta: [
-      { title: "الأعمال — أحمد حدّاد" },
-      {
-        name: "description",
-        content: "أعمال أحمد حدّاد السينمائية: أفلام قصيرة، إعلانات، تصوير فوتوغراف.",
-      },
-      { property: "og:title", content: "أعمال أحمد حدّاد" },
-      { property: "og:description", content: "مختارات من الأفلام والإعلانات والتصوير." },
-      { property: "og:url", content: "https://ahmadhaddad.lovable.app/work" },
-    ],
-    links: [{ rel: "canonical", href: "https://ahmadhaddad.lovable.app/work" }],
-  }),
+  loader: async () => ({ works: await loadForSsr<Work>("works") }),
+  head: () =>
+    pageHead({
+      path: "/work",
+      title: "أعمال أحمد حدّاد | أفلام ووثائقيات وإعلانات سينمائية",
+      description:
+        "أعمال أحمد حداد، مدير تصوير ومخرج أردني: أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي، منها عزوتي وبكير ورجاء ولوكسيتان.",
+    }),
   component: WorkPage,
 });
 
@@ -45,15 +38,6 @@ type Work = {
   video_url: string | null;
   external_url: string | null;
 };
-
-const FALLBACK: Work[] = [
-  { id: "1", title: "لقطة سينمائية", category: "films", description: null, image_url: filmSet, video_url: null, external_url: null },
-  { id: "2", title: "رحلة", category: "films", description: null, image_url: journey, video_url: null, external_url: null },
-  { id: "3", title: "العدسة", category: "photo", description: null, image_url: lens, video_url: null, external_url: null },
-  { id: "4", title: "بورتريه", category: "photo", description: null, image_url: heroImg, video_url: null, external_url: null },
-  { id: "5", title: "خلف الكواليس", category: "ads", description: null, image_url: filmSet, video_url: null, external_url: null },
-  { id: "6", title: "ضوء", category: "ads", description: null, image_url: lens, video_url: null, external_url: null },
-];
 
 type Tab = "all" | "films" | "ads" | "photo";
 
@@ -75,8 +59,8 @@ function WorkPage() {
   const [gearOpen, setGearOpen] = useState<string | null>(null);
   const [showHint, setShowHint] = useState<string | null>(null);
   const [equipment, setEquipment] = useState<Record<string, Equipment[]>>({});
-  const { rows } = useContent<Work>("works");
-  const works = rows.length ? rows : FALLBACK;
+  const { rows } = useContent<Work>("works", { publishedOnly: true, initial: Route.useLoaderData().works });
+  const works = rows;
   const { work: sharedId } = Route.useSearch();
   const navigate = useNavigate({ from: "/work" });
   const [copiedId, setCopiedId] = useState<string | null>(null);

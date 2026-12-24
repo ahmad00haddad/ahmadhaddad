@@ -5,17 +5,19 @@ import * as Icons from "lucide-react";
 import { Film, ExternalLink } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { useContent } from "@/lib/use-settings";
+import { jsonLd, pageHead, personSchema, serviceSchema } from "@/lib/seo";
+import { loadForSsr } from "@/lib/ssr-content";
 
 export const Route = createFileRoute("/services")({
-  head: () => ({
-    meta: [
-      { title: "الخدمات والأسعار — أحمد حدّاد" },
-      { name: "description", content: "خدمات الإنتاج السينمائي والتصوير والأسعار من أحمد حدّاد." },
-      { property: "og:title", content: "الخدمات والأسعار" },
-      { property: "og:description", content: "أفلام، إعلانات، تلوين، تصوير، ومونتاج." },
-      { property: "og:url", content: "https://ahmadhaddad.lovable.app/services" },
-    ],
-    links: [{ rel: "canonical", href: "https://ahmadhaddad.lovable.app/services" }],
+  loader: async () => ({ services: await loadForSsr<Service>("services") }),
+  head: ({ loaderData }) => ({
+    ...pageHead({
+      path: "/services",
+      title: "خدمات التصوير السينمائي والإعلانات في الأردن | أحمد حدّاد",
+      description:
+        "تصوير وإخراج أفلام قصيرة ووثائقيات وإعلانات سينمائية، وتصوير فوتوغرافي، مع أحمد حداد، مدير تصوير ومخرج من إربد، الأردن.",
+    }),
+    scripts: loaderData?.services?.length ? [jsonLd(personSchema("ar"), ...loaderData.services.map(serviceSchema))] : [],
   }),
   component: ServicesPage,
 });
@@ -28,16 +30,14 @@ type Service = {
 function ServicesPage() {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
-  const { rows } = useContent<Service>("services");
+  const { rows } = useContent<Service>("services", { publishedOnly: true, initial: Route.useLoaderData().services });
 
   return (
     <>
       <PageHero title={t("services.title")} subtitle={t("services.subtitle")} />
 
       <div dir="rtl" className="mx-auto max-w-7xl px-6 py-20">
-        {rows.length === 0 ? (
-          <p className="text-center text-sm text-muted-foreground">لا توجد خدمات منشورة بعد. أضفها من لوحة التحكم.</p>
-        ) : (
+        {rows.length > 0 && (
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {rows.map((s, i) => {
               const Icon = (Icons as any)[s.icon] || Film;

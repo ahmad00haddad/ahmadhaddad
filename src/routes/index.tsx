@@ -14,6 +14,9 @@ import {
   X,
 } from "lucide-react";
 import { useSettings, useContent } from "@/lib/use-settings";
+import { SHOWREEL_ID } from "@/lib/profile";
+import { jsonLd, pageHead, personSchema, showreelSchema, websiteSchema } from "@/lib/seo";
+import { loadForSsr } from "@/lib/ssr-content";
 import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
 
@@ -62,32 +65,33 @@ type WorkRow = {
   external_url?: string | null;
 };
 
+type ClientRow = { id: string; name: string; logo_url: string; url?: string | null };
+
 export const Route = createFileRoute("/")({
+  loader: async () => {
+    const [works, clients] = await Promise.all([loadForSsr<WorkRow>("works"), loadForSsr<ClientRow>("clients")]);
+    // Only the preview works are shown here, so keep the rest out of the page's HTML.
+    return { works: works?.slice(0, 3) ?? null, clients };
+  },
   head: () => ({
-    meta: [
-      { title: "أحمد حدّاد — مصور سينمائي وصانع أفلام" },
-      {
-        name: "description",
-        content:
-          "أحمد حدّاد، مصور سينمائي وصانع أفلام من الأردن. أفلام قصيرة، إعلانات سينمائية، تصوير فوتوغراف، وتلوين.",
-      },
-      { property: "og:title", content: "أحمد حدّاد — مصور سينمائي وصانع أفلام" },
-      { property: "og:description", content: "أعمال سينمائية، إعلانات، تصوير فوتوغراف، وتلوين سينمائي." },
-      { property: "og:url", content: "https://ahmadhaddad.lovable.app/" },
-    ],
-    links: [{ rel: "canonical", href: "https://ahmadhaddad.lovable.app/" }],
+    ...pageHead({
+      path: "/",
+      title: "أحمد حدّاد | مدير تصوير ومخرج ومصور سينمائي في إربد، الأردن",
+      description:
+        "أحمد حداد، مدير تصوير (DOP) ومخرج ومصور سينمائي من إربد، الأردن. أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي داخل الأردن وخارجه.",
+    }),
+    scripts: [jsonLd(personSchema("ar"), websiteSchema, showreelSchema)],
   }),
   component: HomePage,
 });
 
-const SHOWREEL_ID = "m2NILzyQTDA";
-
 function HomePage() {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
+  const ssr = Route.useLoaderData();
   const { settings, loading: settingsLoading } = useSettings();
-  const { rows: worksRows, loading: worksLoading } = useContent<WorkRow>("works");
-  const { rows: clientsRows } = useContent<{ id: string; name: string; logo_url: string; url?: string | null }>("clients");
+  const { rows: worksRows, loading: worksLoading } = useContent<WorkRow>("works", { publishedOnly: true, initial: ssr.works });
+  const { rows: clientsRows } = useContent<ClientRow>("clients", { publishedOnly: true, initial: ssr.clients });
   const [openWork, setOpenWork] = useState<WorkRow | null>(null);
   const [reelOpen, setReelOpen] = useState(false);
 
@@ -224,6 +228,9 @@ function HomePage() {
                       : "font-display text-[clamp(3rem,8vw,7rem)] font-bold leading-[0.9] tracking-tight"
                   }
                 >
+                  <span className="mb-3 block text-[clamp(1.1rem,2.2vw,1.75rem)] leading-tight tracking-normal">
+                    {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
+                  </span>
                   {heroTitle}
                 </h1>
                 <p className="mt-5 max-w-md text-xs leading-relaxed text-[var(--cream)]/90 md:text-sm">
@@ -685,7 +692,8 @@ function Stat({ number, label }: { number: string; label: string }) {
   const target = match ? parseInt(match[2], 10) : 0;
   const suffix = match?.[3] ?? "";
 
-  const [display, setDisplay] = useState(0);
+  // null until the count-up starts, so the server HTML holds the real number
+  const [display, setDisplay] = useState<number | null>(null);
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -715,7 +723,7 @@ function Stat({ number, label }: { number: string; label: string }) {
     >
       <div className="font-display text-4xl font-bold text-cinema md:text-5xl tabular-nums relative inline-block">
         <span key={done ? "done" : "counting"} className={done ? "elastic-bump" : undefined}>
-          {match ? `${prefix}${display}${suffix}` : number}
+          {match ? `${prefix}${display ?? target}${suffix}` : number}
         </span>
       </div>
       <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
