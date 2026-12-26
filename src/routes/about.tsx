@@ -175,7 +175,7 @@ function Chapter({
       >
         <div className="flex items-baseline gap-3 text-cinema">
           <span className="font-display text-5xl italic md:text-6xl">{num}</span>
-          <span className="text-[10px] font-bold uppercase tracking-[0.35em]">— {label}</span>
+          <span className="eyebrow">{label}</span>
         </div>
         <h2 className="mt-3 font-arabic text-3xl leading-tight text-cream md:text-4xl">{title}</h2>
         <TypewriterBlock paras={paras} className="mt-5 text-[15px] leading-loose text-muted-foreground" />
@@ -246,7 +246,6 @@ function AboutPage() {
   return (
     <>
       <PageHero
-        kicker="Ahmad · Cinematographer"
         title={isAr ? "رحلتي خلف العدسة" : "My Journey Behind the Lens"}
         subtitle={isAr ? "أربعة فصول من الشغف، الدراسة، السينما والرؤية — من 2014 إلى اليوم." : "Four chapters of passion, study, cinema and vision — from 2014 to today."}
       />
@@ -345,7 +344,7 @@ function AboutPage() {
             className="grid items-center gap-6 rounded-sm border border-cream/10 bg-[var(--surface)] p-6 md:grid-cols-[1fr_auto] md:p-10"
           >
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cinema">— {isAr ? "CV / السيرة الذاتية" : "Curriculum Vitae"}</span>
+              <span className="eyebrow">{isAr ? "السيرة الذاتية" : "Curriculum Vitae"}</span>
               <h2 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{cvTitle}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{cvSub}</p>
               <div className="relative mt-5 inline-block">
@@ -443,14 +442,14 @@ function AboutPage() {
               <div className="grain-layer" style={{ opacity: 0.25 }} />
             </div>
             <div className="flex flex-col justify-center rounded-sm border border-cream/10 bg-[var(--surface)] p-6 md:p-8">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cinema">— Studio / {isAr ? "الفريق" : "Team"}</span>
+              <span className="eyebrow">{isAr ? "الفريق" : "Studio / Team"}</span>
               <h3 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{studioName}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{studioDesc}</p>
               <a
                 href={studioUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="elastic-press mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-cinema/60 px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-cinema hover:bg-cinema hover:text-cream"
+                className="elastic-press mt-5 inline-flex w-fit items-center gap-2 rounded-full border border-cinema px-5 py-2.5 text-xs font-bold uppercase tracking-[0.2em] text-cream hover:bg-cinema hover:text-cream"
               >
                 {studioUrl.replace(/^https?:\/\//, "")} <ExternalLink className="size-3.5" />
               </a>

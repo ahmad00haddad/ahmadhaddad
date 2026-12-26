@@ -27,6 +27,7 @@ import { track, trackTime } from "../lib/track";
 import { I18nBoundary } from "../components/I18nBoundary";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { LogoIntro, LOGO_INTRO_SCRIPT } from "@/components/LogoIntro";
 import { PageTransition } from "../components/PageTransition";
 
 function NotFoundComponent() {
@@ -114,6 +115,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       { children: LANG_PENDING_SCRIPT },
+      { children: LOGO_INTRO_SCRIPT },
       {
         children: `if(!/^\\/(admin|auth)/.test(location.pathname)){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zivgnisje0");}`,
       },
@@ -176,6 +178,7 @@ function RootComponent() {
             </main>
             <Footer />
             <PageTransition />
+            {pathname === "/" && <LogoIntro />}
           </div>
         </I18nBoundary>
       </MotionConfig>

@@ -246,8 +246,8 @@ function WorkPage() {
                   />
                 )}
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] p-5 text-cream">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-cinema">
-                    {w.category}
+                  <span className="eyebrow">
+                    {t(`work.category.${w.category}`, w.category)}
                   </span>
                   <h3 className="mt-1 font-arabic text-xl">{title}</h3>
                   {isLetter(w) && (
@@ -426,7 +426,7 @@ function WorkPage() {
             >
               <div className="flex items-center gap-3 text-cinema">
                 <Youtube className="size-7" />
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-cream">
                   YouTube
                 </span>
               </div>
@@ -434,7 +434,7 @@ function WorkPage() {
                 {t("work.youtube_title")}
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">{t("work.youtube_sub")}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cinema">
+              <span className="mt-6 inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em]">
                 @ahmad00haddad <ExternalLink className="size-3.5" />
               </span>
             </a>

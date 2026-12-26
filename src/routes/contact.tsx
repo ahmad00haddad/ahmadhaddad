@@ -50,8 +50,8 @@ function ContactPage() {
             onSubmit={onSubmit}
             className="rounded-sm border border-cream/10 bg-[var(--surface)] p-8 md:col-span-3"
           >
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cinema">
-              — Message
+            <span className="eyebrow">
+              {isAr ? "رسالة" : "Message"}
             </span>
             <h2 className={`mt-2 mb-6 text-3xl text-cream ${isAr ? "font-arabic" : ""}`}>
               {t("contact.form_title")}

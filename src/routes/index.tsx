@@ -47,6 +47,45 @@ function LogoItem({ c }: { c: any }) {
   );
 }
 
+const SPEEDS = [1, 2, 5];
+
+/** Marquee speed control, drawn like a camera frame-rate dial. */
+function SpeedDial({ value, onChange, label }: { value: number; onChange: (speed: number) => void; label: string }) {
+  return (
+    <div role="group" aria-label={label} dir="ltr" className="speed-dial mx-auto mt-8 w-fit">
+      <div className="flex">
+        {SPEEDS.map((speed) => {
+          const active = speed === value;
+          return (
+            <button
+              key={speed}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onChange(speed)}
+              className={`elastic-press relative h-11 w-16 font-display text-lg tabular-nums ${
+                active ? "text-cream" : "text-cream/60 hover:text-cream"
+              }`}
+            >
+              {active && (
+                <motion.span
+                  layoutId="speed-dial-thumb"
+                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
+                  className="absolute inset-0 rounded-[2px] bg-cinema"
+                />
+              )}
+              <span className="relative">
+                {speed}
+                <span className="ms-0.5 font-sans text-xs font-bold">x</span>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      <div aria-hidden className="speed-dial-ticks" />
+    </div>
+  );
+}
+
 function ImgLoader({ className = "" }: { className?: string }) {
   return (
     <div className={`grid size-full place-items-center bg-[var(--ink)]/40 ${className}`}>
@@ -393,8 +432,8 @@ function HomePage() {
       {/* ============ SHOWREEL ============ */}
       <section className="bg-[var(--ink)] px-6 py-16 text-center">
         <div className="mx-auto max-w-xl">
-          <span dir="ltr" className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--cinema)]">
-            — Showreel —
+          <span className="eyebrow">
+            {t("home.showreel_title")}
           </span>
           <button
             type="button"
@@ -454,9 +493,9 @@ function HomePage() {
             </h2>
             <Link
               to="/work"
-              className="elastic-press inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cinema hover:text-cream story-link"
+              className="elastic-press inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em] story-link"
             >
-              {t("home.preview_cta")} <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-1" />
+              {t("home.preview_cta")} <ArrowRight className="size-3.5 rtl:-scale-x-100" />
             </Link>
           </motion.div>
           <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
@@ -540,8 +579,8 @@ function HomePage() {
             transition={{ duration: 0.6 }}
             className="mx-auto mb-12 max-w-3xl px-6 text-center"
           >
-            <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[var(--cinema)]">
-              — {t("home.trusted_eyebrow")} —
+            <span className="eyebrow">
+              {t("home.trusted_eyebrow")}
             </span>
             <h2
               className={
@@ -552,24 +591,10 @@ function HomePage() {
             >
               {t("home.trusted_title")}
             </h2>
-            <p className={`mt-3 text-sm text-[var(--cream)]/60 ${isAr ? "font-arabic" : ""}`}>
+            <p className="mt-3 text-sm text-[var(--cream)]/70">
               {t("home.trusted_sub")}
             </p>
-            <div className="mt-8 flex justify-center gap-2" dir="ltr">
-              {[1, 2, 5].map((speed) => (
-                <button
-                  key={speed}
-                  onClick={() => setMarqueeSpeed(speed)}
-                  className={`elastic-press px-3 py-1 text-xs font-bold rounded-sm border transition-colors ${
-                    marqueeSpeed === speed
-                      ? "is-picked bg-[var(--cinema)] text-[var(--cream)] border-[var(--cinema)]"
-                      : "bg-transparent text-[var(--cream)]/60 border-[var(--cream)]/20 hover:border-[var(--cream)]/60 hover:text-[var(--cream)]"
-                  }`}
-                >
-                  {`${speed}x`}
-                </button>
-              ))}
-            </div>
+            <SpeedDial value={marqueeSpeed} onChange={setMarqueeSpeed} label={isAr ? "سرعة الشريط" : "Strip speed"} />
           </motion.div>
 
           <div

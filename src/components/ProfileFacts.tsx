@@ -10,7 +10,7 @@ export function ProfileFacts({ lang }: { lang: ProfileLang }) {
       className="grid gap-10 rounded-sm border border-cream/10 bg-[var(--surface)] p-6 text-start md:grid-cols-2 md:p-10"
     >
       <div>
-        <span className="text-xs font-bold text-cinema">{p.role}</span>
+        <span className="eyebrow">{p.role}</span>
         <h2 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{p.heading}</h2>
         {p.bio.map((text) => (
           <p key={text} className="mt-4 text-[15px] leading-loose text-muted-foreground">

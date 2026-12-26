@@ -31,7 +31,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brass">
+          <h4 className="mb-2 eyebrow">
             {t("nav.home")}
           </h4>
           <ul className="space-y-1 text-xs text-muted-foreground md:text-sm">
@@ -45,7 +45,7 @@ export function Footer() {
         </div>
 
         <div>
-          <h4 className="mb-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-brass">
+          <h4 className="mb-2 eyebrow">
             {t("contact.info_title")}
           </h4>
           <ul className="space-y-1 text-xs text-muted-foreground md:text-sm">
@@ -53,7 +53,7 @@ export function Footer() {
             {c.phone && <li dir="ltr">{c.phone}</li>}
             {c.email && (
               <li>
-                <a href={`mailto:${c.email}`} className="hover:text-brass">{c.email}</a>
+                <a href={`mailto:${c.email}`} className="hover:text-foreground">{c.email}</a>
               </li>
             )}
           </ul>
@@ -66,7 +66,7 @@ export function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={label}
-                  className="elastic-press grid size-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brass hover:text-brass"
+                  className="elastic-press grid size-8 place-items-center rounded-full border border-border text-muted-foreground transition-colors hover:border-brass hover:text-foreground"
                 >
                   <Icon className="size-3.5" />
                 </a>

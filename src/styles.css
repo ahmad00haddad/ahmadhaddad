@@ -101,7 +101,7 @@
   html[dir="rtl"] .font-display {
     font-family: var(--font-arabic);
     font-weight: 400;
-    letter-spacing: 0.01em;
+    letter-spacing: 0;
   }
   html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3,
   html[dir="ltr"] h4, html[dir="ltr"] h5, html[dir="ltr"] h6,
@@ -220,6 +220,79 @@ html[dir="rtl"] .animate-film-sweep {
 
 
 .logo-img.is-center { opacity: 1 !important; filter: grayscale(0) !important; transform: scale(1.15) !important; }
+
+/* ===== Red marks, cream reads =====
+   Red on black is too dark for small text (about 3:1), so small labels are cream
+   and carry the red as film perforations. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.eyebrow::before, .eyebrow-mark::before {
+  content: "";
+  flex: none;
+  width: 16px;
+  height: 8px;
+  background: linear-gradient(to right, var(--cinema) 0 6px, transparent 6px 10px, var(--cinema) 10px 16px);
+}
+.eyebrow-mark { display: flex; align-items: center; gap: 0.6em; }
+.cue-link { color: var(--cream); }
+.cue-link svg { color: var(--cinema); }
+.nav-cue { position: relative; }
+.nav-cue.is-active::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -9px;
+  height: 4px;
+  background: repeating-linear-gradient(to right, var(--cinema) 0 6px, transparent 6px 10px);
+}
+/* Letter-spacing pulls joined Arabic letters apart. */
+html[dir="rtl"] :is([class*="tracking-"], .eyebrow) { letter-spacing: 0; }
+
+.speed-dial {
+  padding: 4px;
+  border: 1px solid rgb(242 228 212 / 0.18);
+  border-radius: 4px;
+  background: var(--surface-deep);
+}
+.speed-dial-ticks {
+  height: 7px;
+  margin-top: 5px;
+  opacity: 0.4;
+  background: repeating-linear-gradient(to right, var(--cream) 0 1px, transparent 1px 8px);
+}
+
+/* ===== Opening: the calligraphy logo written by pen ===== */
+.logo-intro-screen { display: none; }
+html.logo-intro .logo-intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: grid;
+  place-items: center;
+  visibility: visible;
+  pointer-events: none;
+  background: var(--ink);
+  animation: logo-intro-lift 0.5s cubic-bezier(0.7, 0, 0.3, 1) 2.1s both;
+}
+.logo-intro-screen svg { width: min(70vw, 520px); height: auto; }
+.logo-intro-screen path {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1 2;
+  stroke-dashoffset: 1;
+  animation: logo-pen linear both;
+}
+@keyframes logo-pen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes logo-intro-lift { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 0 100% 0); } }
 
 /* ===== Elastic Motion (unlayered) ===== */
 :root {

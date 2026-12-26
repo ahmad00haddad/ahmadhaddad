@@ -90,8 +90,9 @@ export function Header() {
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="text-sm uppercase tracking-wider text-muted-foreground transition-colors hover:text-brass"
-                  activeProps={{ className: "text-brass" }}
+                  className="nav-cue text-sm uppercase tracking-wider transition-colors hover:text-foreground"
+                  activeProps={{ className: "is-active text-foreground" }}
+                  inactiveProps={{ className: "text-muted-foreground" }}
                   activeOptions={{ exact: item.to === "/" }}
                 >
                   {t(item.key)}
@@ -129,8 +130,9 @@ export function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setOpen(false)}
-                className="elastic-press-soft rounded-md px-3 py-3 text-base text-muted-foreground hover:bg-white/5 hover:text-brass"
-                activeProps={{ className: "text-brass" }}
+                className="elastic-press-soft rounded-md px-3 py-3 text-base hover:bg-white/5 hover:text-foreground"
+                activeProps={{ className: "eyebrow-mark text-foreground" }}
+                inactiveProps={{ className: "text-muted-foreground" }}
                 activeOptions={{ exact: item.to === "/" }}
               >
                 {t(item.key)}

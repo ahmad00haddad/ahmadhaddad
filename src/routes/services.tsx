@@ -75,7 +75,7 @@ function ServicesPage() {
           >
             <div className="grain-layer" />
             <div className="relative z-[2] text-[var(--cream)]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-80">Rate Card</span>
+              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-90">{isAr ? "الأسعار" : "Rate Card"}</span>
               <h3 className="mt-3 font-arabic text-3xl">{t("services.rate_card_title")}</h3>
               <p className="mt-3 text-sm opacity-90">{t("services.rate_card_sub")}</p>
               <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]">
@@ -89,10 +89,10 @@ function ServicesPage() {
             rel="noreferrer"
             className="elastic-press-soft group block rounded-sm border border-cream/10 bg-[var(--surface)] p-10 transition-all hover:border-cinema/60"
           >
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cinema">Studio</span>
+            <span className="eyebrow">{isAr ? "الشركة" : "Studio"}</span>
             <h3 className="mt-3 font-arabic text-3xl text-cream">{t("services.company_title")}</h3>
             <p className="mt-3 text-sm text-muted-foreground">{t("services.company_sub")}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cinema">
+            <span className="mt-6 inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em]">
               {t("services.company_cta")} <ExternalLink className="size-3.5" />
             </span>
           </a>
@@ -104,10 +104,10 @@ function ServicesPage() {
           >
             <div className="grain-layer" />
             <div className="relative z-[2]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-cinema">Gear</span>
+              <span className="eyebrow">{isAr ? "عدة التصوير" : "Gear"}</span>
               <h3 className="mt-3 font-arabic text-3xl text-cream">{t("services.equipment_title")}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{t("services.equipment_sub")}</p>
-              <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-cinema">
+              <span className="mt-6 inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em]">
                 {t("services.equipment_cta")} <ExternalLink className="size-3.5" />
               </span>
             </div>
