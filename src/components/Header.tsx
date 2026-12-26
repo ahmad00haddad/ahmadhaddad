@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import logo from "@/assets/logo-calligraphy.webp";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useSettings } from "@/lib/use-settings";
 
@@ -52,28 +53,13 @@ export function Header() {
           className="elastic-press-soft flex items-center gap-3 text-foreground shrink-0"
           onClick={() => setOpen(false)}
         >
-          {settings.brand.logo_url && (
-            <motion.img
-              layout
-              src={settings.brand.logo_url}
-              alt={isAr ? brandAr : brandEn}
-              className={`${isPill ? "h-7 md:h-8" : "h-9 md:h-10"} w-auto transition-all`}
-            />
-          )}
-          <AnimatePresence mode="popLayout">
-            {(!isPill || !settings.brand.logo_url) && (
-              <motion.span
-                layout
-                initial={{ opacity: 0, width: 0, filter: "blur(4px)" }}
-                animate={{ opacity: 1, width: "auto", filter: "blur(0px)" }}
-                exit={{ opacity: 0, width: 0, filter: "blur(4px)" }}
-                transition={{ duration: 0.2 }}
-                className={`text-xl md:text-2xl font-black tracking-tight whitespace-nowrap overflow-hidden ${isAr ? "font-arabic" : ""}`}
-              >
-                {isAr ? brandAr : brandEn}
-              </motion.span>
-            )}
-          </AnimatePresence>
+          {/* The calligraphy already reads as the name, so no text beside it. */}
+          <motion.img
+            layout
+            src={settings.brand.logo_url || logo}
+            alt={isAr ? brandAr : brandEn}
+            className={`${isPill ? "h-7 md:h-8" : "-my-1 h-11 md:-my-2 md:h-14"} w-auto transition-all`}
+          />
         </Link>
 
         <AnimatePresence mode="popLayout">
