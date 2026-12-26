@@ -345,7 +345,7 @@ function AboutPage() {
           >
             <div>
               <span className="eyebrow">{isAr ? "السيرة الذاتية" : "Curriculum Vitae"}</span>
-              <h2 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{cvTitle}</h2>
+              <h2 className="mt-2 font-title text-2xl text-cream">{cvTitle}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{cvSub}</p>
               <div className="relative mt-5 inline-block">
                 <button
@@ -376,7 +376,7 @@ function AboutPage() {
                       onClick={() => setCvMenuOpen(false)}
                       className="elastic-press-soft flex items-center justify-between gap-4 px-4 py-3 text-sm text-[var(--cream)] hover:bg-[var(--cinema)]"
                     >
-                      <span className="font-arabic">العربية</span>
+                      <span>العربية</span>
                       <span className="text-[10px] uppercase tracking-widest opacity-70">AR · PDF</span>
                     </a>
                     <a
@@ -443,7 +443,7 @@ function AboutPage() {
             </div>
             <div className="flex flex-col justify-center rounded-sm border border-cream/10 bg-[var(--surface)] p-6 md:p-8">
               <span className="eyebrow">{isAr ? "الفريق" : "Studio / Team"}</span>
-              <h3 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{studioName}</h3>
+              <h3 className="mt-2 font-title text-2xl text-cream">{studioName}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{studioDesc}</p>
               <a
                 href={studioUrl}

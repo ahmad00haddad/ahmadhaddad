@@ -96,9 +96,9 @@
     -webkit-font-smoothing: antialiased;
   }
   html[dir="rtl"] body { font-family: var(--font-arabic-body); }
-  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3,
-  html[dir="rtl"] h4, html[dir="rtl"] h5, html[dir="rtl"] h6,
-  html[dir="rtl"] .font-display {
+  /* Rakkas is hard to read when small: big headings only. */
+  html[dir="rtl"] :is(h3, h4, h5, h6) { font-family: var(--font-arabic-body); font-weight: 700; }
+  html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] .font-display {
     font-family: var(--font-arabic);
     font-weight: 400;
     letter-spacing: 0;
@@ -115,6 +115,13 @@
   /* Set in __root.tsx for visitors who saved English, removed by I18nBoundary. */
   html.lang-pending body { visibility: hidden; }
   ::selection { background: var(--cinema); color: var(--cream); }
+}
+
+/* Small headings: Tajawal in Arabic, Inter in English. */
+@utility font-title {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  html[dir="rtl"] & { font-family: var(--font-arabic-body); }
 }
 
 @utility grain-layer {

@@ -11,7 +11,7 @@ export function ProfileFacts({ lang }: { lang: ProfileLang }) {
     >
       <div>
         <span className="eyebrow">{p.role}</span>
-        <h2 className="mt-2 font-arabic text-2xl text-cream md:text-3xl">{p.heading}</h2>
+        <h2 className="mt-2 font-title text-2xl text-cream">{p.heading}</h2>
         {p.bio.map((text) => (
           <p key={text} className="mt-4 text-[15px] leading-loose text-muted-foreground">
             {text}
@@ -19,7 +19,7 @@ export function ProfileFacts({ lang }: { lang: ProfileLang }) {
         ))}
       </div>
       <div>
-        <h2 className="font-arabic text-2xl text-cream md:text-3xl">{p.awardsTitle}</h2>
+        <h2 className="font-title text-2xl text-cream">{p.awardsTitle}</h2>
         <ul className="mt-4 space-y-3">
           {p.awards.map((text) => (
             <li key={text} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">

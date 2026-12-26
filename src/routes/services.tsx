@@ -55,7 +55,7 @@ function ServicesPage() {
                   <div className="grid size-12 place-items-center rounded-sm bg-cinema/15 text-cinema transition-colors group-hover:bg-cinema group-hover:text-cream">
                     <Icon className="size-6" strokeWidth={1.5} />
                   </div>
-                  <h3 className="mt-5 font-arabic text-2xl text-cream">{title}</h3>
+                  <h3 className="mt-5 font-title text-xl text-cream">{title}</h3>
                   {desc && <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>}
                   <span className="absolute -left-3 -bottom-4 font-display text-7xl font-bold text-cinema/10">
                     0{i + 1}
@@ -76,7 +76,7 @@ function ServicesPage() {
             <div className="grain-layer" />
             <div className="relative z-[2] text-[var(--cream)]">
               <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-90">{isAr ? "الأسعار" : "Rate Card"}</span>
-              <h3 className="mt-3 font-arabic text-3xl">{t("services.rate_card_title")}</h3>
+              <h3 className="mt-3 font-title text-2xl">{t("services.rate_card_title")}</h3>
               <p className="mt-3 text-sm opacity-90">{t("services.rate_card_sub")}</p>
               <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]">
                 {t("services.rate_card_cta")} <ExternalLink className="size-3.5" />
@@ -90,7 +90,7 @@ function ServicesPage() {
             className="elastic-press-soft group block rounded-sm border border-cream/10 bg-[var(--surface)] p-10 transition-all hover:border-cinema/60"
           >
             <span className="eyebrow">{isAr ? "الشركة" : "Studio"}</span>
-            <h3 className="mt-3 font-arabic text-3xl text-cream">{t("services.company_title")}</h3>
+            <h3 className="mt-3 font-title text-2xl text-cream">{t("services.company_title")}</h3>
             <p className="mt-3 text-sm text-muted-foreground">{t("services.company_sub")}</p>
             <span className="mt-6 inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em]">
               {t("services.company_cta")} <ExternalLink className="size-3.5" />
@@ -105,7 +105,7 @@ function ServicesPage() {
             <div className="grain-layer" />
             <div className="relative z-[2]">
               <span className="eyebrow">{isAr ? "عدة التصوير" : "Gear"}</span>
-              <h3 className="mt-3 font-arabic text-3xl text-cream">{t("services.equipment_title")}</h3>
+              <h3 className="mt-3 font-title text-2xl text-cream">{t("services.equipment_title")}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{t("services.equipment_sub")}</p>
               <span className="mt-6 inline-flex items-center gap-2 cue-link text-xs font-bold uppercase tracking-[0.2em]">
                 {t("services.equipment_cta")} <ExternalLink className="size-3.5" />

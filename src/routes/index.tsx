@@ -708,7 +708,7 @@ function HomePage() {
                     {isAr ? "رسالة" : "A Letter"}
                   </span>
                   <div className="mx-auto mt-3 h-px w-16 bg-[#7a5a30]/40" />
-                  <h3 className={`mt-4 text-2xl sm:text-3xl ${isAr ? "font-arabic" : "font-serif italic"}`}>
+                  <h3 className={`mt-4 text-2xl ${isAr ? "font-title" : "font-serif italic"}`}>
                     {isAr ? openWork.title : (openWork.title_en || openWork.title)}
                   </h3>
                 </div>
@@ -722,7 +722,7 @@ function HomePage() {
                 </article>
                 <div className="mt-10 text-center">
                   <div className="mx-auto h-px w-12 bg-[#7a5a30]/40" />
-                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30] ${isAr ? "font-arabic" : ""}`}>
+                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30]`}>
                     — {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
                   </p>
                 </div>

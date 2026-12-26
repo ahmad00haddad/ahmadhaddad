@@ -249,7 +249,7 @@ function WorkPage() {
                   <span className="eyebrow">
                     {t(`work.category.${w.category}`, w.category)}
                   </span>
-                  <h3 className="mt-1 font-arabic text-xl">{title}</h3>
+                  <h3 className="mt-1 font-title text-lg leading-snug">{title}</h3>
                   {isLetter(w) && (
                     <button
                       type="button"
@@ -430,7 +430,7 @@ function WorkPage() {
                   YouTube
                 </span>
               </div>
-              <h3 className="mt-4 font-arabic text-2xl text-cream">
+              <h3 className="mt-4 font-title text-2xl text-cream">
                 {t("work.youtube_title")}
               </h3>
               <p className="mt-2 text-sm text-muted-foreground">{t("work.youtube_sub")}</p>
@@ -454,7 +454,7 @@ function WorkPage() {
                     Instagram
                   </span>
                 </div>
-                <h3 className="mt-4 font-arabic text-2xl">
+                <h3 className="mt-4 font-title text-2xl">
                   {t("work.instagram_title")}
                 </h3>
                 <p className="mt-2 text-sm opacity-90">{t("work.instagram_sub")}</p>
@@ -520,7 +520,7 @@ function WorkPage() {
                     {isAr ? "رسالة" : "A Letter"}
                   </span>
                   <div className="mx-auto mt-3 h-px w-16 bg-[#7a5a30]/40" />
-                  <h3 className={`mt-4 text-2xl sm:text-3xl ${isAr ? "font-arabic" : "font-serif italic"}`}>
+                  <h3 className={`mt-4 text-2xl ${isAr ? "font-title" : "font-serif italic"}`}>
                     {isAr ? openWork.title : (openWork.title_en || openWork.title)}
                   </h3>
                 </div>
@@ -534,7 +534,7 @@ function WorkPage() {
                 </article>
                 <div className="mt-10 text-center">
                   <div className="mx-auto h-px w-12 bg-[#7a5a30]/40" />
-                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30] ${isAr ? "font-arabic" : ""}`}>
+                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30]`}>
                     — {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
                   </p>
                   <button

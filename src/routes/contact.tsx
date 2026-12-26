@@ -101,7 +101,7 @@ function ContactPage() {
                 <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-80">
                   — Info
                 </span>
-                <h3 className="mt-2 font-arabic text-2xl">
+                <h3 className="mt-2 font-title text-2xl">
                   {t("contact.info_title")}
                 </h3>
                 <ul className="mt-6 space-y-5">
