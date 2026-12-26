@@ -47,41 +47,46 @@ function LogoItem({ c }: { c: any }) {
   );
 }
 
-const SPEEDS = [1, 2, 5];
+// Camera frame rates; each one is the matching multiple of the 24 fps base speed.
+const FRAME_RATES = [
+  { fps: 24, speed: 1 },
+  { fps: 48, speed: 2 },
+  { fps: 120, speed: 5 },
+];
 
-/** Marquee speed control, drawn like a camera frame-rate dial. */
+/** Marquee speed control, labelled in frames per second. */
 function SpeedDial({ value, onChange, label }: { value: number; onChange: (speed: number) => void; label: string }) {
   return (
-    <div role="group" aria-label={label} dir="ltr" className="speed-dial mx-auto mt-8 w-fit">
-      <div className="flex">
-        {SPEEDS.map((speed) => {
-          const active = speed === value;
-          return (
-            <button
-              key={speed}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(speed)}
-              className={`elastic-press relative h-11 w-16 font-display text-lg tabular-nums ${
-                active ? "text-cream" : "text-cream/60 hover:text-cream"
-              }`}
-            >
-              {active && (
-                <motion.span
-                  layoutId="speed-dial-thumb"
-                  transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                  className="absolute inset-0 rounded-[2px] bg-cinema"
-                />
-              )}
-              <span className="relative">
-                {speed}
-                <span className="ms-0.5 font-sans text-xs font-bold">x</span>
-              </span>
-            </button>
-          );
-        })}
-      </div>
-      <div aria-hidden className="speed-dial-ticks" />
+    <div
+      role="group"
+      aria-label={label}
+      dir="ltr"
+      className="mx-auto mt-8 flex w-fit items-center rounded-full border border-cream/15 p-[3px] pe-4"
+    >
+      {FRAME_RATES.map(({ fps, speed }) => {
+        const active = speed === value;
+        return (
+          <button
+            key={fps}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onChange(speed)}
+            className={`relative h-10 w-14 font-sans text-[15px] tabular-nums transition-colors duration-300 ${
+              active ? "font-medium text-cream" : "text-cream/60 hover:text-cream"
+            }`}
+          >
+            {active && (
+              <motion.span
+                layoutId="speed-dial-thumb"
+                transition={{ type: "spring", stiffness: 260, damping: 28 }}
+                className="absolute inset-0 rounded-full bg-cinema/30"
+              />
+            )}
+            <span className="relative">{fps}</span>
+          </button>
+        );
+      })}
+      <span className="ms-2 font-sans text-[11px] text-cream/60">fps</span>
     </div>
   );
 }
