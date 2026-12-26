@@ -208,6 +208,13 @@ function HomePage() {
   const heroSubtitle = (isAr ? settings.hero.subtitle_ar : settings.hero.subtitle_en)
     || t("home.hero_tagline");
 
+  // Clearing the Arabic statement hides it in both languages.
+  const hasWords = (line?: string) => /\p{L}/u.test(line ?? "");
+  const { big_a_ar, big_b_ar, big_a_en, big_b_en } = settings.hero;
+  const statement = [big_a_ar, big_b_ar].some(hasWords)
+    ? (isAr ? [big_a_ar, big_b_ar] : [big_a_en, big_b_en]).filter(hasWords)
+    : [];
+
   // Interactive Lens State
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
@@ -328,22 +335,26 @@ function HomePage() {
               </motion.div>
             </div>
 
-            {/* bottom huge statement */}
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.15 }}
-              dir={isAr ? "rtl" : "ltr"}
-              className={
-                isAr
-                  ? "font-arabic text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] text-[var(--cream)]"
-                  : "font-display text-[clamp(2.2rem,7vw,6rem)] font-bold leading-none text-[var(--cream)]"
-              }
-            >
-              {(isAr ? settings.hero.big_a_ar : settings.hero.big_a_en) || t("home.hero_big_a")}
-              <br />
-              <span className="opacity-95">{(isAr ? settings.hero.big_b_ar : settings.hero.big_b_en) || t("home.hero_big_b")}</span>
-            </motion.h2>
+            {/* Optional big statement from the admin panel; hidden unless it has real words. */}
+            {statement.length > 0 && (
+              <motion.h2
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, delay: 0.15 }}
+                dir={isAr ? "rtl" : "ltr"}
+                className={
+                  isAr
+                    ? "font-arabic text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] text-[var(--cream)]"
+                    : "font-display text-[clamp(2.2rem,7vw,6rem)] font-bold leading-none text-[var(--cream)]"
+                }
+              >
+                {statement.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </motion.h2>
+            )}
           </div>
 
           {/* ============ RIGHT: real 35mm filmstrip ============ */}
