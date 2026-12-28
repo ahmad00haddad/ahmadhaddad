@@ -6,6 +6,7 @@ import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-
 import logo from "@/assets/logo-calligraphy.webp";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { useSettings } from "@/lib/use-settings";
+import { lightImage } from "@/lib/light-image";
 
 const navItems = [
   { to: "/", key: "nav.home" },
@@ -56,7 +57,7 @@ export function Header() {
           {/* The calligraphy already reads as the name, so no text beside it. */}
           <motion.img
             layout
-            src={settings.brand.logo_url || logo}
+            src={lightImage(settings.brand.logo_url) || logo}
             alt={isAr ? brandAr : brandEn}
             className={`${isPill ? "h-7 md:h-8" : "-my-1 h-11 md:-my-2 md:h-14"} w-auto transition-all`}
           />

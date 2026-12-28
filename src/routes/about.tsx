@@ -5,6 +5,7 @@ import { useEffect, useState, useRef } from "react";
 import { Download, ExternalLink, Loader2, FileText, Film } from "lucide-react";
 import { PageHero } from "@/components/PageHero";
 import { ElasticImage } from "@/components/ElasticImage";
+import { lightImage } from "@/lib/light-image";
 import { ProfileFacts } from "@/components/ProfileFacts";
 import { jsonLd, pageHead, personSchema, profilePageSchema, websiteSchema } from "@/lib/seo";
 import { useSettings } from "@/lib/use-settings";
@@ -114,7 +115,7 @@ function FilmFrame({
       ) : (
         <>
           <motion.img
-            src={src}
+            src={lightImage(src)}
             alt=""
             className="size-full object-cover"
             loading="lazy"
@@ -437,7 +438,7 @@ function AboutPage() {
               {settingsLoading || !img3 ? (
                 <ImgLoader />
               ) : (
-                <ElasticImage src={img3} alt="" className="size-full object-cover" loading="lazy" />
+                <ElasticImage src={lightImage(img3)} alt="" className="size-full object-cover" loading="lazy" />
               )}
               <div className="grain-layer" style={{ opacity: 0.25 }} />
             </div>

@@ -169,7 +169,26 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+
+  // Fetch the other pages' code while the visitor reads, so a click opens them at once.
+  useEffect(() => {
+    let idle: number | undefined;
+    const preload = () => {
+      for (const to of ["/work", "/about", "/services", "/contact", "/"] as const) {
+        router.preloadRoute({ to }).catch(() => {});
+      }
+    };
+    const timer = setTimeout(() => {
+      if ("requestIdleCallback" in window) idle = requestIdleCallback(preload, { timeout: 3000 });
+      else preload();
+    }, 1500);
+    return () => {
+      clearTimeout(timer);
+      if (idle !== undefined) cancelIdleCallback(idle);
+    };
+  }, [router]);
 
   useEffect(() => {
     track("page_view");

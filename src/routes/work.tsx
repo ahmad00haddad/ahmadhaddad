@@ -12,6 +12,8 @@ import { pageHead } from "@/lib/seo";
 import { loadForSsr } from "@/lib/ssr-content";
 import { track } from "@/lib/track";
 import { supabase } from "@/integrations/supabase/client";
+import { cachedQuery } from "@/lib/content-cache";
+import { lightImage } from "@/lib/light-image";
 
 export const Route = createFileRoute("/work")({
   validateSearch: (search: Record<string, unknown>): { work?: string } => ({
@@ -136,7 +138,7 @@ function WorkPage() {
   }, [works, equipment]);
 
   useEffect(() => {
-    supabase.from("work_equipment").select("*").then(({ data }) => {
+    cachedQuery("work_equipment", () => supabase.from("work_equipment").select("*")).then((data) => {
       if (!data) return;
       const rank = (n: string) => {
         const s = n.toLowerCase();
@@ -223,7 +225,7 @@ function WorkPage() {
                 className="elastic-press-soft group relative block size-full overflow-hidden rounded-sm text-right"
               >
                 <ElasticImage
-                  src={w.image_url}
+                  src={lightImage(w.image_url)}
                   alt={w.title}
                   loading="lazy"
                   className="size-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
@@ -376,7 +378,7 @@ function WorkPage() {
                             <div key={eq.id} className="group/eq flex flex-col items-center gap-2 shrink-0">
                               <div className="relative size-16 md:size-20 rounded-[4px] p-2 flex items-center justify-center pointer-events-none mix-blend-darken" style={{ mixBlendMode: 'darken' }}>
                                 <ElasticImage
-                                  src={eq.image_url}
+                                  src={lightImage(eq.image_url)}
                                   alt={eq.name}
                                   draggable={false}
                                   onError={(e) => { (e.currentTarget.closest(".group\\/eq") as HTMLElement | null)?.style.setProperty("display", "none"); }}

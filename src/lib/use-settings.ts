@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useState, useCallback } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { cachedQuery } from "@/lib/content-cache";
 
 export type Brand = {
   name_ar: string; name_en: string;
@@ -147,8 +148,9 @@ export function useSettings(enableRealtime: boolean = false) {
   }, []);
 
   const load = useCallback(async () => {
-    const { data, error } = await supabase.from("site_settings").select("key,value");
-    if (error || !data) {
+    const run = () => supabase.from("site_settings").select("key,value");
+    const data = enableRealtime ? (await run()).data : await cachedQuery("site_settings", run);
+    if (!data) {
       // Keep what is on screen instead of replacing it with defaults.
       setLoading(false);
       return;
@@ -160,7 +162,7 @@ export function useSettings(enableRealtime: boolean = false) {
     setSettings(mergeSettings(data));
     setLoading(false);
     writeSettingsCache(raw);
-  }, []);
+  }, [enableRealtime]);
 
   useEffect(() => {
     load();
@@ -212,10 +214,12 @@ export function useContent<T = any>(
   }, [cacheKey]);
 
   const load = useCallback(async () => {
-    let q = supabase.from(table).select("*").order("sort_order").order("created_at", { ascending: false });
-    if (opts.publishedOnly) q = q.eq("published", true);
-    const { data, error } = await q;
-    if (error || !data) {
+    const run = () => {
+      const q = supabase.from(table).select("*").order("sort_order").order("created_at", { ascending: false });
+      return opts.publishedOnly ? q.eq("published", true) : q;
+    };
+    const data = opts.enableRealtime ? (await run()).data : await cachedQuery<unknown[]>(cacheKey, run);
+    if (!data) {
       setLoading(false);
       return;
     }
@@ -225,7 +229,7 @@ export function useContent<T = any>(
     if (typeof window !== "undefined") {
       try { localStorage.setItem(cacheKey, JSON.stringify(next)); } catch {}
     }
-  }, [table, opts.publishedOnly, cacheKey]);
+  }, [table, opts.publishedOnly, opts.enableRealtime, cacheKey]);
 
   useEffect(() => {
     load();
@@ -240,7 +244,31 @@ export function useContent<T = any>(
   return { rows, loading, reload: load };
 }
 
-export async function uploadMedia(file: File): Promise<string> {
+/** Heavy photos become WebP, at most 2560 px on the long side. Other files are uploaded as they are. */
+async function shrinkPhoto(file: File): Promise<File> {
+  if (!/^image\/(png|jpeg|webp|avif)$/.test(file.type) || file.size < 600_000) return file;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 2560 / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bitmap.width * scale);
+    canvas.height = Math.round(bitmap.height * scale);
+    const context = canvas.getContext("2d");
+    if (!context) return file;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close();
+    const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, "image/webp", 0.9));
+    // Browsers without WebP export return PNG here.
+    if (!blob || blob.type !== "image/webp" || blob.size >= file.size) return file;
+    return new File([blob], "photo.webp", { type: "image/webp" });
+  } catch {
+    return file;
+  }
+}
+
+export async function uploadMedia(original: File): Promise<string> {
+  const file = await shrinkPhoto(original);
   const ext = file.name.split(".").pop() || "bin";
   const path = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
   const { error } = await supabase.storage.from("media").upload(path, file, { upsert: false });

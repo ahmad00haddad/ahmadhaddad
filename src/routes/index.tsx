@@ -19,13 +19,14 @@ import { jsonLd, pageHead, personSchema, showreelSchema, websiteSchema } from "@
 import { loadForSsr } from "@/lib/ssr-content";
 import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
+import { lightImage } from "@/lib/light-image";
 import { PhotoLightbox } from "@/components/PhotoLightbox";
 
 
 function LogoItem({ c }: { c: any }) {
   const img = (
     <ElasticImage
-      src={c.logo_url}
+      src={lightImage(c.logo_url)}
       alt={c.name}
       width={180}
       height={80}
@@ -320,7 +321,7 @@ function HomePage() {
                     <>
                       <motion.img
                         style={{ x: portraitX, y: portraitY, scale: 1.15 }}
-                        src={portrait}
+                        src={lightImage(portrait)}
                         alt=""
                         loading="lazy"
                         className="size-full object-cover grayscale-[0.4]"
@@ -390,7 +391,7 @@ function HomePage() {
                     ) : src ? (
                       <>
                         <ElasticImage
-                          src={src}
+                          src={lightImage(src)}
                           alt=""
                           loading="lazy"
                           className="absolute inset-0 size-full object-cover object-center"
@@ -544,7 +545,7 @@ function HomePage() {
                       className="group relative aspect-[4/5] overflow-hidden rounded-sm bg-[var(--surface-deep)]"
                     >
                       <ElasticImage
-                        src={w.image_url}
+                        src={lightImage(w.image_url)}
                         alt={title}
                         loading="lazy"
                         className="size-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"

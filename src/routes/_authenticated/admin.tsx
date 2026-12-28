@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings, type AllSettings } from "@/lib/use-settings";
 import { MediaUploader } from "@/components/MediaUploader";
+import { clearContentCache } from "@/lib/content-cache";
 import { toast } from "sonner";
 import {
   Plus, Trash2, LogOut, Save, Pencil, X, Aperture, Camera,
@@ -35,6 +36,7 @@ const TABS: { key: TabKey; label: string; Icon: any }[] = [
 function AdminPage() {
   const navigate = useNavigate();
   const [tab, setTab] = useState<TabKey>("general");
+  useEffect(() => clearContentCache, []);
 
   const logout = async () => {
     await supabase.auth.signOut();
