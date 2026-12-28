@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { useRouterState } from "@tanstack/react-router";
-import globalI18n, { applyDir, enI18n, LANG_STORAGE_KEY } from "@/i18n";
+import globalI18n, { applyDir, enI18n, savedLang, visitorLang } from "@/i18n";
 
 export function I18nBoundary({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
@@ -9,11 +9,12 @@ export function I18nBoundary({ children }: { children: ReactNode }) {
   // On /en the address decides the language, not the visitor's saved choice.
   const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });
 
-  // After hydration, sync language from localStorage (avoids SSR mismatch)
+  // Pages are served in Arabic; after hydration, switch to the visitor's language (avoids SSR mismatch).
   useEffect(() => {
-    const stored = isEnglishPage ? "en" : window.localStorage.getItem(LANG_STORAGE_KEY);
-    if (stored && stored !== i18n.language) {
-      globalI18n.changeLanguage(stored);
+    // Leaving /en without a saved choice keeps English for the rest of the visit.
+    const lang = isEnglishPage ? "en" : (savedLang() ?? (mounted ? i18n.language : visitorLang()));
+    if (lang !== i18n.language) {
+      globalI18n.changeLanguage(lang);
     }
     setMounted(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -22,7 +23,6 @@ export function I18nBoundary({ children }: { children: ReactNode }) {
   useEffect(() => {
     applyDir(isEnglishPage ? "en" : i18n.language);
     if (mounted) {
-      window.localStorage.setItem(LANG_STORAGE_KEY, i18n.language);
       document.documentElement.classList.remove("lang-pending");
     }
   }, [i18n.language, mounted, isEnglishPage]);

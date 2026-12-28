@@ -5,7 +5,37 @@ import en from "./en.json";
 
 export const SUPPORTED_LANGS = ["ar", "en"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
-export const LANG_STORAGE_KEY = "haddad-lang";
+/** Holds only a language the visitor picked with the switch button. */
+export const LANG_CHOICE_KEY = "haddad-lang-choice";
+
+/**
+ * Runs in <head> before the page paints and leaves the visitor's language in window.__visitorLang:
+ * their own choice first, then the device language (Arabic, or English for everything else).
+ * Search engines and link previews report English devices, so they keep the Arabic page that is served;
+ * English has its own address at /en. The admin panel is Arabic unless English was picked.
+ */
+export const VISITOR_LANG_SCRIPT = `(function(){var l="ar";try{var c=localStorage.getItem("${LANG_CHOICE_KEY}");if(c==="ar"||c==="en")l=c;else if(!/^\\/(admin|auth)/.test(location.pathname)&&!/bot\\b|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|lighthouse|google-inspectiontool/i.test(navigator.userAgent))l=/^ar/i.test(navigator.language||"ar")?"ar":"en"}catch(e){}window.__visitorLang=l})();`;
+
+export function visitorLang(): Lang {
+  return (window as { __visitorLang?: Lang }).__visitorLang ?? "ar";
+}
+
+export function savedLang(): Lang | null {
+  try {
+    const choice = window.localStorage.getItem(LANG_CHOICE_KEY);
+    return choice === "ar" || choice === "en" ? choice : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveLang(lang: Lang) {
+  try {
+    window.localStorage.setItem(LANG_CHOICE_KEY, lang);
+  } catch {
+    // Storage can be blocked; the switch still works for this visit.
+  }
+}
 
 if (!i18n.isInitialized) {
   i18n.use(initReactI18next).init({

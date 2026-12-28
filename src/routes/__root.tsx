@@ -21,7 +21,7 @@ import tajawalArabic from "../assets/fonts/tajawal-400-arabic.woff2?url";
 import tajawalLatin from "../assets/fonts/tajawal-400-latin.woff2?url";
 import tajawalBoldArabic from "../assets/fonts/tajawal-700-arabic.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { LANG_STORAGE_KEY } from "../i18n";
+import { VISITOR_LANG_SCRIPT } from "../i18n";
 import { SITE_URL } from "../lib/profile";
 import { loadForSsr } from "../lib/ssr-content";
 import { track, trackTime } from "../lib/track";
@@ -145,9 +145,9 @@ const ARABIC_FONTS = [rakkasArabic, rakkasLatin, tajawalArabic, tajawalLatin, ta
 const ENGLISH_PAGE_FONTS = [rakkasLatin, interLatin];
 const SAVED_ENGLISH_FONTS = [antonLatin, interLatin];
 
-// Pages are served in Arabic. A visitor who saved English would see Arabic text and fonts first,
+// Pages are served in Arabic. An English visitor would see Arabic text and fonts first,
 // so the page stays hidden until I18nBoundary switches it (3s limit in case scripts fail).
-const LANG_PENDING_SCRIPT = `try{if(localStorage.getItem("${LANG_STORAGE_KEY}")==="en"&&!/^\\/en\\/?$/.test(location.pathname)){var d=document.documentElement;d.classList.add("lang-pending");setTimeout(function(){d.classList.remove("lang-pending")},3000);${JSON.stringify(SAVED_ENGLISH_FONTS)}.forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href=h;document.head.appendChild(l)})}}catch(e){}`;
+const LANG_PENDING_SCRIPT = `${VISITOR_LANG_SCRIPT}try{if(window.__visitorLang==="en"&&!/^\\/en\\/?$/.test(location.pathname)){var d=document.documentElement;d.classList.add("lang-pending");setTimeout(function(){d.classList.remove("lang-pending")},3000);${JSON.stringify(SAVED_ENGLISH_FONTS)}.forEach(function(h){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="anonymous";l.href=h;document.head.appendChild(l)})}}catch(e){}`;
 
 function RootShell({ children }: { children: ReactNode }) {
   const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });

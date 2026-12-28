@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import globalI18n, { applyDir, LANG_STORAGE_KEY } from "@/i18n";
+import globalI18n, { applyDir, saveLang } from "@/i18n";
 import { Globe } from "lucide-react";
 
 export function LanguageSwitcher() {
@@ -10,12 +10,13 @@ export function LanguageSwitcher() {
   const toggle = () => {
     if (isEnglishPage) {
       // Saved first: leaving /en makes I18nBoundary read the saved language again.
-      window.localStorage.setItem(LANG_STORAGE_KEY, "ar");
+      saveLang("ar");
       globalI18n.changeLanguage("ar");
       navigate({ to: "/" });
       return;
     }
     const next = globalI18n.language === "ar" ? "en" : "ar";
+    saveLang(next);
     globalI18n.changeLanguage(next);
     applyDir(next);
   };
