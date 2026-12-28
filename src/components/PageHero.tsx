@@ -37,7 +37,7 @@ export function PageHero({
         <div className="relative z-[2] px-6 py-16 md:px-12 md:py-24 text-[var(--cream)]">
           <div className="mb-6 flex items-center gap-3">
             <Aperture className="size-8" strokeWidth={1.3} />
-            <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
+            <span className="text-[12px] font-bold uppercase tracking-[0.3em]">
               {kicker ?? defaultKicker}
             </span>
           </div>

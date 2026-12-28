@@ -86,7 +86,7 @@ function SpeedDial({ value, onChange, label }: { value: number; onChange: (speed
           </button>
         );
       })}
-      <span className="ms-2 font-sans text-[11px] text-cream/60">fps</span>
+      <span className="ms-2 font-sans text-[12px] text-cream/60">fps</span>
     </div>
   );
 }
@@ -123,7 +123,7 @@ export const Route = createFileRoute("/")({
       path: "/",
       title: "أحمد حدّاد | مدير تصوير ومخرج ومصور سينمائي في إربد، الأردن",
       description:
-        "أحمد حداد، مدير تصوير (DOP) ومخرج ومصور سينمائي من إربد، الأردن. أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي داخل الأردن وخارجه.",
+        "أحمد حدّاد، مدير تصوير (DOP) ومخرج ومصور سينمائي من إربد، الأردن. أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي داخل الأردن وخارجه.",
     }),
     scripts: [jsonLd(personSchema("ar"), websiteSchema, showreelSchema)],
   }),
@@ -255,10 +255,10 @@ function HomePage() {
           <div className="relative z-[2] flex flex-col justify-between p-5 md:p-10">
             {/* top nav row */}
             <div className="flex items-center justify-between gap-4">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]">
+              <span className="text-[12px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]">
                 {brandTag}
               </span>
-              <div className="hidden items-center gap-5 text-[10px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]/90 md:flex">
+              <div className="hidden items-center gap-5 text-[12px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]/90 md:flex">
                 <span>{t("home.hero_top_label")}</span>
                 <span className="h-px w-20 bg-[var(--cream)]/40" />
                 <Link to="/services" className="elastic-press hover:opacity-70">
@@ -367,7 +367,7 @@ function HomePage() {
               <Magnetic strength={0.12} radius={80}>
                 <Link
                   to="/contact"
-                  className="elastic-press inline-block rounded-full bg-[var(--ink)] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
+                  className="elastic-press inline-block rounded-full bg-[var(--ink)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
                 >
                   {t("home.capture_now")}
                 </Link>
@@ -416,7 +416,7 @@ function HomePage() {
                   <div className="text-[13px] font-bold text-[var(--ink)]">
                     {t("home.contact_for")}
                   </div>
-                  <div className="text-[9px] font-bold uppercase tracking-[0.25em] text-[var(--ink)]/70">
+                  <div className="text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--ink)]/70">
                     {t("home.collab")}
                   </div>
                 </div>
@@ -562,7 +562,7 @@ function HomePage() {
                         <button
                           type="button"
                           onClick={() => setOpenWork(w)}
-                          className="elastic-press absolute right-3 top-3 z-[2] rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[11px] font-bold text-cream hover:border-cinema hover:bg-cinema"
+                          className="elastic-press absolute right-3 top-3 z-[2] rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[12px] font-bold text-cream hover:border-cinema hover:bg-cinema"
                         >
                           {isAr ? "اقرأ الرسالة" : "Read the letter"}
                         </button>
@@ -702,17 +702,17 @@ function HomePage() {
               }}
               onClick={(e) => e.stopPropagation()}
               dir={isAr ? "rtl" : "ltr"}
-              className="relative z-[2] max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[var(--cream)]/15 bg-[#f3ecdc] text-[#2a1f12] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+              className="relative z-[2] max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[var(--cream)]/15 bg-[var(--cream)] text-[var(--ink)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
               style={{
                 backgroundImage:
-                  "radial-gradient(circle at 20% 10%, rgba(120,80,40,0.08), transparent 50%), radial-gradient(circle at 80% 90%, rgba(80,40,20,0.10), transparent 55%)",
+                  "radial-gradient(circle at 20% 10%, rgba(14,14,14,0.05), transparent 50%), radial-gradient(circle at 80% 90%, rgba(14,14,14,0.07), transparent 55%)",
               }}
             >
               <button
                 type="button"
                 onClick={() => setOpenWork(null)}
                 aria-label="close"
-                className={`elastic-press sticky top-3 z-[5] grid size-9 place-items-center rounded-full bg-[#2a1f12]/15 text-[#2a1f12] backdrop-blur-sm transition-colors hover:bg-[#2a1f12]/30 ${isAr ? "float-left ml-3" : "float-right mr-3"}`}
+                className={`elastic-press sticky top-3 z-[5] grid size-9 place-items-center rounded-full bg-[var(--ink)]/15 text-[var(--ink)] backdrop-blur-sm transition-colors hover:bg-[var(--ink)]/30 ${isAr ? "float-left ml-3" : "float-right mr-3"}`}
                 style={{ marginTop: "0.75rem" }}
               >
                 <X className="size-4" />
@@ -720,10 +720,10 @@ function HomePage() {
               <div className="relative px-7 py-10 sm:px-12 sm:py-14">
                 <div className="grain-layer pointer-events-none absolute inset-0" style={{ opacity: 0.35, mixBlendMode: "multiply" }} />
                 <div className="mb-6 text-center">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#7a5a30]">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.4em] text-[var(--cinema)]">
                     {isAr ? "رسالة" : "A Letter"}
                   </span>
-                  <div className="mx-auto mt-3 h-px w-16 bg-[#7a5a30]/40" />
+                  <div className="mx-auto mt-3 h-px w-16 bg-[var(--cinema)]/40" />
                   <h3 className={`mt-4 text-2xl ${isAr ? "font-title" : "font-serif italic"}`}>
                     {isAr ? openWork.title : (openWork.title_en || openWork.title)}
                   </h3>
@@ -737,8 +737,8 @@ function HomePage() {
                     : (openWork.description_en || openWork.description || "")}
                 </article>
                 <div className="mt-10 text-center">
-                  <div className="mx-auto h-px w-12 bg-[#7a5a30]/40" />
-                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30]`}>
+                  <div className="mx-auto h-px w-12 bg-[var(--cinema)]/40" />
+                  <p className={`mt-4 text-[12px] uppercase tracking-[0.35em] text-[var(--cinema)]`}>
                     — {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
                   </p>
                 </div>
@@ -796,7 +796,7 @@ function Stat({ number, label }: { number: string; label: string }) {
           {match ? `${prefix}${display ?? target}${suffix}` : number}
         </span>
       </div>
-      <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+      <div className="mt-1 text-[12px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
         {label}
       </div>
     </motion.div>

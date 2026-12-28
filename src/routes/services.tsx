@@ -15,7 +15,7 @@ export const Route = createFileRoute("/services")({
       path: "/services",
       title: "خدمات التصوير السينمائي والإعلانات في الأردن | أحمد حدّاد",
       description:
-        "تصوير وإخراج أفلام قصيرة ووثائقيات وإعلانات سينمائية، وتصوير فوتوغرافي، مع أحمد حداد، مدير تصوير ومخرج من إربد، الأردن.",
+        "تصوير وإخراج أفلام قصيرة ووثائقيات وإعلانات سينمائية، وتصوير فوتوغرافي، مع أحمد حدّاد، مدير تصوير ومخرج من إربد، الأردن.",
     }),
     scripts: loaderData?.services?.length ? [jsonLd(personSchema("ar"), ...loaderData.services.map(serviceSchema))] : [],
   }),
@@ -75,7 +75,7 @@ function ServicesPage() {
           >
             <div className="grain-layer" />
             <div className="relative z-[2] text-[var(--cream)]">
-              <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-90">{isAr ? "الأسعار" : "Rate Card"}</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.3em] opacity-90">{isAr ? "الأسعار" : "Rate Card"}</span>
               <h3 className="mt-3 font-title text-2xl">{t("services.rate_card_title")}</h3>
               <p className="mt-3 text-sm opacity-90">{t("services.rate_card_sub")}</p>
               <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em]">

@@ -97,12 +97,12 @@ function FilmFrame({
     <div ref={ref} className={`relative ${ratio} overflow-hidden rounded-[2px] bg-[var(--ink)] ${className}`}>
       {!plain && (
         <>
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex h-3 items-center justify-between gap-1 bg-[#0a0908]/90 px-1.5">
+          <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex h-3 items-center justify-between gap-1 bg-[var(--ink)]/90 px-1.5">
             {Array.from({ length: 14 }).map((_, i) => (
               <span key={i} className="h-1.5 w-2 rounded-[1px] bg-[var(--cream)]/80" />
             ))}
           </div>
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex h-3 items-center justify-between gap-1 bg-[#0a0908]/90 px-1.5">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] flex h-3 items-center justify-between gap-1 bg-[var(--ink)]/90 px-1.5">
             {Array.from({ length: 14 }).map((_, i) => (
               <span key={i} className="h-1.5 w-2 rounded-[1px] bg-[var(--cream)]/80" />
             ))}
@@ -131,7 +131,7 @@ function FilmFrame({
             initial={{ opacity: 1 }}
             animate={{ opacity: isInView ? 0 : 1 }}
             transition={{ duration: 3, ease: "easeOut", delay: 0.2 }}
-            className="pointer-events-none absolute inset-0 z-[4] bg-[#0a0908] mix-blend-color"
+            className="pointer-events-none absolute inset-0 z-[4] bg-[var(--ink)] mix-blend-color"
           />
         </>
       )}
@@ -207,7 +207,7 @@ export const Route = createFileRoute("/about")({
       path: "/about",
       title: "من هو أحمد حدّاد؟ مدير تصوير ومخرج سينمائي أردني",
       description:
-        "نبذة عن أحمد حداد، مدير تصوير ومخرج ومصور سينمائي من إربد، الأردن: مسيرته منذ 2014، جوائزه، ورؤيته في السينما.",
+        "نبذة عن أحمد حدّاد، مدير تصوير ومخرج ومصور سينمائي من إربد، الأردن: مسيرته منذ 2014، جوائزه، ورؤيته في السينما.",
     }),
     scripts: [jsonLd(personSchema("ar"), websiteSchema, profilePageSchema("/about", "ar"))],
   }),
@@ -302,7 +302,7 @@ function AboutPage() {
               <Film className="size-3.5" />
               <span className="h-px w-12 bg-current" />
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.35em] text-cream/60">— 03 / {isAr ? "السينما" : "Cinema"}</span>
+            <span className="text-[12px] font-bold uppercase tracking-[0.35em] text-cream/60">— 03 / {isAr ? "السينما" : "Cinema"}</span>
             <h2 className="mt-3 font-arabic text-3xl leading-tight text-cream md:text-4xl">{title3}</h2>
             <TypewriterBlock paras={paras3} className="mt-5 text-[15px] leading-loose text-muted-foreground text-center" />
           </motion.section>
@@ -327,7 +327,7 @@ function AboutPage() {
                 <span className="font-display text-5xl italic">04</span>
                 <span className="h-px w-10 bg-current" />
               </div>
-              <span className="text-[10px] font-bold uppercase tracking-[0.4em] opacity-80">— {isAr ? "رؤيتي" : "Vision"}</span>
+              <span className="text-[12px] font-bold uppercase tracking-[0.4em] opacity-80">— {isAr ? "رؤيتي" : "Vision"}</span>
               <h2 className="mt-3 font-arabic text-3xl leading-tight md:text-5xl">{title4}</h2>
               <TypewriterBlock paras={paras4} className="mx-auto mt-6 max-w-2xl text-[15px] leading-loose opacity-95 md:text-base text-center" />
             </div>
@@ -353,7 +353,7 @@ function AboutPage() {
                   onClick={() => setCvMenuOpen((v) => !v)}
                   aria-haspopup="menu"
                   aria-expanded={cvMenuOpen}
-                  className="elastic-press inline-flex items-center gap-2 rounded-full bg-[var(--cinema)] px-5 py-2.5 text-[11px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
+                  className="elastic-press inline-flex items-center gap-2 rounded-full bg-[var(--cinema)] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
                 >
                   <Download className="size-3.5" />
                   {t("about.cv_download")}
@@ -377,7 +377,7 @@ function AboutPage() {
                       className="elastic-press-soft flex items-center justify-between gap-4 px-4 py-3 text-sm text-[var(--cream)] hover:bg-[var(--cinema)]"
                     >
                       <span>العربية</span>
-                      <span className="text-[10px] uppercase tracking-widest opacity-70">AR · PDF</span>
+                      <span className="text-[12px] uppercase tracking-widest opacity-70">AR · PDF</span>
                     </a>
                     <a
                       role="menuitem"
@@ -387,7 +387,7 @@ function AboutPage() {
                       className="elastic-press-soft flex items-center justify-between gap-4 border-t border-[var(--cream)]/10 px-4 py-3 text-sm text-[var(--cream)] hover:bg-[var(--cinema)]"
                     >
                       <span>English</span>
-                      <span className="text-[10px] uppercase tracking-widest opacity-70">EN · PDF</span>
+                      <span className="text-[12px] uppercase tracking-widest opacity-70">EN · PDF</span>
                     </a>
                   </motion.div>
                 )}
@@ -398,29 +398,29 @@ function AboutPage() {
               href={cvUrl}
               target="_blank"
               rel="noreferrer"
-              className="elastic-press-soft group relative block h-44 w-32 shrink-0 overflow-hidden rounded-sm border border-[var(--ink)]/30 bg-[#f3ecdc] md:h-52 md:w-40 shadow-[inset_0_0_20px_rgba(0,0,0,0.1)]"
+              className="elastic-press-soft group relative block h-44 w-32 shrink-0 overflow-hidden rounded-sm border border-[var(--ink)]/30 bg-[var(--cream)] md:h-52 md:w-40 shadow-[inset_0_0_20px_rgba(0,0,0,0.1)]"
             >
               <div className="absolute inset-0 p-3 md:p-4 opacity-60 transition-opacity duration-500 group-hover:opacity-100">
-                <div className="h-1.5 w-1/2 bg-[#2a1f12]/30 rounded-full mb-4" />
+                <div className="h-1.5 w-1/2 bg-[var(--ink)]/30 rounded-full mb-4" />
                 <div className="space-y-1.5">
-                  <div className="h-1 w-full bg-[#2a1f12]/15 rounded-full" />
-                  <div className="h-1 w-5/6 bg-[#2a1f12]/15 rounded-full" />
-                  <div className="h-1 w-4/6 bg-[#2a1f12]/15 rounded-full" />
+                  <div className="h-1 w-full bg-[var(--ink)]/15 rounded-full" />
+                  <div className="h-1 w-5/6 bg-[var(--ink)]/15 rounded-full" />
+                  <div className="h-1 w-4/6 bg-[var(--ink)]/15 rounded-full" />
                 </div>
                 <div className="mt-4 space-y-1.5">
-                  <div className="h-1 w-full bg-[#2a1f12]/15 rounded-full" />
-                  <div className="h-1 w-full bg-[#2a1f12]/15 rounded-full" />
-                  <div className="h-1 w-3/4 bg-[#2a1f12]/15 rounded-full" />
+                  <div className="h-1 w-full bg-[var(--ink)]/15 rounded-full" />
+                  <div className="h-1 w-full bg-[var(--ink)]/15 rounded-full" />
+                  <div className="h-1 w-3/4 bg-[var(--ink)]/15 rounded-full" />
                 </div>
               </div>
               <div className="absolute inset-0 grid place-items-center">
                 <div className="flex flex-col items-center gap-1.5 drop-shadow-md">
                   <FileText className="size-7 text-[var(--cinema)]" />
-                  <span className="text-[8px] font-bold uppercase tracking-[0.2em] text-[#2a1f12] bg-[#f3ecdc]/80 px-1 rounded">CV.pdf</span>
+                  <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--ink)] bg-[var(--cream)]/80 px-1 rounded">CV.pdf</span>
                 </div>
               </div>
-              <div className="absolute inset-0 z-[2] bg-[var(--ink)]/0 opacity-0 transition-all duration-300 group-hover:bg-[#2a1f12]/5">
-                <ExternalLink className="size-4 text-[#2a1f12] absolute top-2 right-2" />
+              <div className="absolute inset-0 z-[2] bg-[var(--ink)]/0 opacity-0 transition-all duration-300 group-hover:bg-[var(--ink)]/5">
+                <ExternalLink className="size-4 text-[var(--ink)] absolute top-2 right-2" />
               </div>
             </a>
           </motion.section>

@@ -22,6 +22,7 @@ import tajawalLatin from "../assets/fonts/tajawal-400-latin.woff2?url";
 import tajawalBoldArabic from "../assets/fonts/tajawal-700-arabic.woff2?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { LANG_STORAGE_KEY } from "../i18n";
+import { SITE_URL } from "../lib/profile";
 import { loadForSsr } from "../lib/ssr-content";
 import { track, trackTime } from "../lib/track";
 import { I18nBoundary } from "../components/I18nBoundary";
@@ -29,6 +30,8 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { LogoIntro, LOGO_INTRO_SCRIPT } from "@/components/LogoIntro";
 import { PageTransition } from "../components/PageTransition";
+
+const SHARE_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 function NotFoundComponent() {
   return (
@@ -112,6 +115,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:site_name", content: "Ahmad Haddad" },
+      { property: "og:image", content: SHARE_IMAGE },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "أحمد حدّاد، مصور سينمائي" },
+      { name: "twitter:image", content: SHARE_IMAGE },
     ],
     scripts: [
       { children: LANG_PENDING_SCRIPT },
@@ -121,7 +129,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", sizes: "96x96", href: "/favicon.png" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "stylesheet", href: appCss },
     ],
   }),

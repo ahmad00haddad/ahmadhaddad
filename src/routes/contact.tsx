@@ -15,7 +15,7 @@ export const Route = createFileRoute("/contact")({
       path: "/contact",
       title: "تواصل مع أحمد حدّاد | مدير تصوير ومخرج في إربد، الأردن",
       description:
-        "تواصل مع أحمد حداد، مدير تصوير ومخرج ومصور سينمائي في إربد، الأردن، لمشاريع الأفلام والوثائقيات والإعلانات.",
+        "تواصل مع أحمد حدّاد، مدير تصوير ومخرج ومصور سينمائي في إربد، الأردن، لمشاريع الأفلام والوثائقيات والإعلانات.",
     }),
   component: ContactPage,
 });
@@ -98,7 +98,7 @@ function ContactPage() {
             <div className="relative overflow-hidden rounded-sm bg-[var(--cinema)] p-8 text-[var(--cream)]">
               <div className="grain-layer" />
               <div className="relative z-[2]">
-                <span className="text-[10px] font-bold uppercase tracking-[0.3em] opacity-80">
+                <span className="text-[12px] font-bold uppercase tracking-[0.3em] opacity-80">
                   — Info
                 </span>
                 <h3 className="mt-2 font-title text-2xl">
@@ -149,7 +149,7 @@ const inputCls =
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="mb-5 block">
-      <span className="mb-2 block text-[10px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
+      <span className="mb-2 block text-[12px] font-bold uppercase tracking-[0.25em] text-muted-foreground">
         {label}
       </span>
       {children}
@@ -172,7 +172,7 @@ function Info({
         {icon}
       </span>
       <div>
-        <div className="text-[10px] font-bold uppercase tracking-[0.25em] opacity-80">
+        <div className="text-[12px] font-bold uppercase tracking-[0.25em] opacity-80">
           {label}
         </div>
         <div className="mt-0.5 text-sm">{children}</div>

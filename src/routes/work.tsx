@@ -23,7 +23,7 @@ export const Route = createFileRoute("/work")({
       path: "/work",
       title: "أعمال أحمد حدّاد | أفلام ووثائقيات وإعلانات سينمائية",
       description:
-        "أعمال أحمد حداد، مدير تصوير ومخرج أردني: أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي، منها عزوتي وبكير ورجاء ولوكسيتان.",
+        "أعمال أحمد حدّاد، مدير تصوير ومخرج أردني: أفلام قصيرة ووثائقيات وإعلانات سينمائية وتصوير فوتوغرافي، منها عزوتي وبكير ورجاء ولوكسيتان.",
     }),
   component: WorkPage,
 });
@@ -178,7 +178,7 @@ function WorkPage() {
               <button
                 onClick={() => setTab(tb.key)}
                 className={
-                  "elastic-press rounded-full px-5 py-2 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors " +
+                  "elastic-press rounded-full px-5 py-2 text-[12px] font-bold uppercase tracking-[0.2em] transition-colors " +
                   (tab === tb.key
                     ? "is-picked bg-cinema text-cream"
                     : "border border-cream/15 text-muted-foreground hover:text-cream")
@@ -245,16 +245,16 @@ function WorkPage() {
                     className="absolute inset-0 z-[2] cursor-zoom-in"
                   />
                 )}
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] p-5 text-cream">
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] p-3 sm:p-5 text-cream">
                   <span className="eyebrow">
                     {t(`work.category.${w.category}`, w.category)}
                   </span>
-                  <h3 className="mt-1 font-title text-lg leading-snug">{title}</h3>
+                  <h3 className="mt-1 font-title text-[14px] leading-snug sm:text-lg">{title}</h3>
                   {isLetter(w) && (
                     <button
                       type="button"
                       onClick={() => openLetter(w)}
-                      className="elastic-press pointer-events-auto mt-3 rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[11px] font-bold text-cream hover:border-cinema hover:bg-cinema"
+                      className="elastic-press pointer-events-auto mt-3 rounded-full border border-cream/30 bg-[var(--ink)]/80 px-3 py-2 text-[12px] font-bold text-cream hover:border-cinema hover:bg-cinema"
                     >
                       {isAr ? "اقرأ الرسالة" : "Read the letter"}
                     </button>
@@ -268,7 +268,7 @@ function WorkPage() {
                         initial={{ opacity: 0, x: -10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: -10 }}
-                        className="bg-[var(--cinema)] text-[var(--cream)] text-[10px] font-bold px-3 py-1.5 rounded-sm whitespace-nowrap shadow-lg flex items-center gap-1.5 animate-pulse"
+                        className="bg-[var(--cinema)] text-[var(--cream)] text-[12px] font-bold px-3 py-1.5 rounded-sm whitespace-nowrap shadow-lg flex items-center gap-1.5 animate-pulse"
                       >
                         {isAr ? "انقر لرؤية المعدات" : "Click to see gear"}
                         <svg className="w-3 h-3 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
@@ -308,7 +308,7 @@ function WorkPage() {
                     >
                       <div className="w-full h-full bg-[#DDD0C1] p-4 text-[var(--ink)] isolate relative z-[1]">
                         <div className="flex items-center justify-between mb-3 border-b border-[var(--ink)]/10 pb-2">
-                          <span className="text-[9px] font-bold uppercase tracking-[0.3em]">
+                          <span className="text-[12px] font-bold uppercase tracking-[0.3em]">
                             {isAr ? "المعدات المستخدمة" : "Gear Used"}
                           </span>
                           <div className="flex items-center gap-2">
@@ -384,7 +384,7 @@ function WorkPage() {
                                   style={{ mixBlendMode: 'darken', transform: 'translateZ(0)' }}
                                 />
                               </div>
-                              <span className="text-[8px] font-bold uppercase tracking-wider text-[var(--ink)]/70 text-center max-w-[80px] leading-tight group-hover/eq:text-[var(--ink)] transition-colors select-none">
+                              <span className="text-[12px] font-bold uppercase tracking-wider text-[var(--ink)]/70 text-center max-w-[80px] leading-tight group-hover/eq:text-[var(--ink)] transition-colors select-none">
                                 {eq.name}
                               </span>
                             </div>
@@ -450,7 +450,7 @@ function WorkPage() {
               <div className="relative z-[2] text-[var(--cream)]">
                 <div className="flex items-center gap-3">
                   <Instagram className="size-7" />
-                  <span className="text-[10px] font-bold uppercase tracking-[0.3em]">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.3em]">
                     Instagram
                   </span>
                 </div>
@@ -498,17 +498,17 @@ function WorkPage() {
               transition={{ opacity: { duration: 0.25 }, scale: { type: "spring", stiffness: 320, damping: 24 } }}
               onClick={(e) => e.stopPropagation()}
               dir={isAr ? "rtl" : "ltr"}
-              className="relative z-[2] max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[var(--cream)]/15 bg-[#f3ecdc] text-[#2a1f12] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
+              className="relative z-[2] max-h-[88vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[var(--cream)]/15 bg-[var(--cream)] text-[var(--ink)] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]"
               style={{
                 backgroundImage:
-                  "radial-gradient(circle at 20% 10%, rgba(120,80,40,0.08), transparent 50%), radial-gradient(circle at 80% 90%, rgba(80,40,20,0.10), transparent 55%)",
+                  "radial-gradient(circle at 20% 10%, rgba(14,14,14,0.05), transparent 50%), radial-gradient(circle at 80% 90%, rgba(14,14,14,0.07), transparent 55%)",
               }}
             >
               <button
                 type="button"
                 onClick={() => openLetter(null)}
                 aria-label="close"
-                className={`elastic-press sticky top-3 z-[5] grid size-9 place-items-center rounded-full bg-[#2a1f12]/15 text-[#2a1f12] backdrop-blur-sm transition-colors hover:bg-[#2a1f12]/30 ${isAr ? "float-left ml-3" : "float-right mr-3"}`}
+                className={`elastic-press sticky top-3 z-[5] grid size-9 place-items-center rounded-full bg-[var(--ink)]/15 text-[var(--ink)] backdrop-blur-sm transition-colors hover:bg-[var(--ink)]/30 ${isAr ? "float-left ml-3" : "float-right mr-3"}`}
                 style={{ marginTop: "0.75rem" }}
               >
                 <X className="size-4" />
@@ -516,10 +516,10 @@ function WorkPage() {
               <div className="relative px-7 py-10 sm:px-12 sm:py-14">
                 <div className="grain-layer pointer-events-none absolute inset-0" style={{ opacity: 0.35, mixBlendMode: "multiply" }} />
                 <div className="mb-6 text-center">
-                  <span className="text-[10px] font-bold uppercase tracking-[0.4em] text-[#7a5a30]">
+                  <span className="text-[12px] font-bold uppercase tracking-[0.4em] text-[var(--cinema)]">
                     {isAr ? "رسالة" : "A Letter"}
                   </span>
-                  <div className="mx-auto mt-3 h-px w-16 bg-[#7a5a30]/40" />
+                  <div className="mx-auto mt-3 h-px w-16 bg-[var(--cinema)]/40" />
                   <h3 className={`mt-4 text-2xl ${isAr ? "font-title" : "font-serif italic"}`}>
                     {isAr ? openWork.title : (openWork.title_en || openWork.title)}
                   </h3>
@@ -533,14 +533,14 @@ function WorkPage() {
                     : (openWork.description_en || openWork.description || "")}
                 </article>
                 <div className="mt-10 text-center">
-                  <div className="mx-auto h-px w-12 bg-[#7a5a30]/40" />
-                  <p className={`mt-4 text-[11px] uppercase tracking-[0.35em] text-[#7a5a30]`}>
+                  <div className="mx-auto h-px w-12 bg-[var(--cinema)]/40" />
+                  <p className={`mt-4 text-[12px] uppercase tracking-[0.35em] text-[var(--cinema)]`}>
                     — {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
                   </p>
                   <button
                     type="button"
                     onClick={() => shareWork(openWork)}
-                    className="elastic-press mt-6 inline-flex items-center gap-1 text-[9px] text-[#7a5a30]/50 hover:text-[#7a5a30]"
+                    className="elastic-press mt-6 inline-flex items-center gap-1 text-[12px] text-[var(--ink)]/70 hover:text-[var(--cinema)]"
                   >
                     {copiedId === openWork.id ? <Check className="size-2.5" /> : <Share2 className="size-2.5" />}
                     {copiedId === openWork.id ? (isAr ? "تم نسخ الرابط" : "Link copied") : isAr ? "شارك هذه الرسالة" : "Share this letter"}

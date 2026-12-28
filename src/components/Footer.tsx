@@ -75,7 +75,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <div className="border-t border-border py-3 text-center text-[10px] text-muted-foreground md:text-xs">
+      <div className="border-t border-border py-3 text-center text-[12px] text-muted-foreground md:text-xs">
         {copyright}
       </div>
     </footer>
