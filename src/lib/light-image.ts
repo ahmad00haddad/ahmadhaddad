@@ -1,6 +1,9 @@
-import lightImages from "./light-images.json";
-
-const available = new Set<string>(lightImages);
+// Imported through the build, so each file gets a permanent address that browsers keep for a year.
+const files = import.meta.glob<string>("../assets/light/*.webp", {
+  eager: true,
+  import: "default",
+  query: "?url&no-inline",
+});
 
 /** File name without its extension; scripts/optimize-images.py names its files the same way. */
 function imageKey(url: string) {
@@ -10,7 +13,5 @@ function imageKey(url: string) {
 
 /** The small copy of an uploaded image when there is one, otherwise the original address. */
 export function lightImage<T extends string | null | undefined>(url: T): T | string {
-  if (!url) return url;
-  const key = imageKey(url);
-  return available.has(key) ? `/img/${key}.webp` : url;
+  return url ? (files[`../assets/light/${imageKey(url)}.webp`] ?? url) : url;
 }

@@ -1,4 +1,4 @@
-"""Makes small WebP copies of the site's images in public/img and lists them in src/lib/light-images.json.
+"""Makes small WebP copies of the site's images in src/assets/light, which src/lib/light-image.ts picks up.
 
 The originals (Supabase, Behance) are never changed. Run again after adding heavy images:
     python scripts/optimize-images.py
@@ -11,9 +11,8 @@ from pathlib import Path
 from PIL import Image, ImageCms, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "public" / "img"
+OUT = ROOT / "src" / "assets" / "light"
 CACHE = ROOT / "node_modules" / ".cache" / "site-images"
-MANIFEST = ROOT / "src" / "lib" / "light-images.json"
 Image.MAX_IMAGE_PIXELS = 80_000_000
 SMALL, LARGE = (500, 320), (1200, 1600)  # logos and equipment / photos and covers
 
@@ -112,7 +111,6 @@ if __name__ == "__main__":
     for old in OUT.glob("*.webp"):
         if old.stem not in kept:
             old.unlink()
-    MANIFEST.write_text(json.dumps(sorted(kept), indent=2) + "\n", "utf8")
     print(f"{len(done)} of {len(jobs)} images: {sum(r[1] for r in done)/1e6:.1f} MB -> {sum(r[2] for r in done)/1e6:.1f} MB")
     for url, size, new in sorted(results, key=lambda r: -r[1])[:4]:
         print(f"  {size//1024} KB -> {new and new//1024} KB  {key_of(url)}")
