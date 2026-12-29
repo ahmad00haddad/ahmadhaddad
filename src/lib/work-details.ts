@@ -79,6 +79,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
   "f840766e-0224-4e25-a8c7-580c3cd70f8e": {
     slug: "minecraft-education-documentary",
     kind: "doc",
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "Minecraft Education: وثائقي عمّان",
       text: [
@@ -139,6 +140,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
   "ab0f6316-b40b-4c00-b4e5-43ed2c01a40c": {
     slug: "erasmus-plus",
     kind: "doc",
+    role: { ar: "إخراج وتصوير", en: "Director, cinematography" },
     ar: {
       title: "إيراسموس+ | Erasmus+",
       text: [
@@ -168,6 +170,10 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "astrolabe-matcha-campaign",
     kind: "campaign",
     year: 2026,
+    role: {
+      ar: "تصوير، إضاءة، مونتاج، تلوين",
+      en: "Cinematography, lighting (gaffer), editing, colour",
+    },
     ar: {
       title: "حملة ماتشا اسطرلاب",
       text: [
@@ -236,6 +242,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "nas-irbid",
     kind: "series",
     year: 2026,
+    role: { ar: "إخراج وتصوير", en: "Director, cinematography" },
     ar: {
       title: "ناس إربد",
       text: [
@@ -402,6 +409,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "dar-al-salwa",
     kind: "campaign",
     year: 2026,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "دار السلوى | أنا الطفل العربي",
       text: [
@@ -477,6 +485,10 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "astrolabe-workers-day",
     kind: "ad",
     year: 2026,
+    role: {
+      ar: "إخراج وتصوير وتنفيذ العمل كاملاً",
+      en: "Director, cinematography and full production",
+    },
     ar: {
       title: "يوم العمال | اسطرلاب",
       text: [
@@ -556,6 +568,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "ehsan-haddad-documentary",
     kind: "doc",
     year: 2026,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "وثائقي إحسان حدّاد",
       text: ["بورتريه وثائقي لإحسان حدّاد، بين حديثه أمام الكاميرا ولقطات من الملاعب."],
@@ -614,6 +627,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "do-you-remember-me",
     kind: "short",
     year: 2025,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "بتتذكرني؟",
       text: [
@@ -643,6 +657,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "duroub-school",
     kind: "ad",
     year: 2025,
+    role: { ar: "إخراج وتصوير", en: "Director, cinematography" },
     ar: {
       title: "مدرسة دروب",
       text: ["إعلان لمدرسة دروب من داخل الصفوف: أطفال يجرّبون ويرسمون ويلوّنون بأيديهم."],
@@ -669,8 +684,8 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     kind: "short",
     year: 2024,
     role: {
-      ar: "مدير تصوير ومونتير وملوّن",
-      en: "Director of photography, editor, colourist",
+      ar: "مساعدة في إدارة التصوير، تصوير، مونتاج، تلوين",
+      en: "Assistant to the director of photography, camera, editing, colour",
     },
     ar: {
       title: "بكير",
@@ -728,6 +743,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "weflowers-perfume",
     kind: "ad",
     year: 2023,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "WeFlowers | عطور",
       text: ["إعلان لعطور WeFlowers يتنقل بين شخصيات وأماكن وأوقات مختلفة من اليوم."],
@@ -790,6 +806,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "duroub-with-alma",
     kind: "ad",
     year: 2026,
+    role: { ar: "إخراج وتصوير", en: "Director, cinematography" },
     ar: {
       title: "دروب مع ألما",
       text: ["إعلان لمدرسة دروب بنسخة المخرج، ترافق فيه الكاميرا ألما وزملاءها داخل المدرسة."],
@@ -815,6 +832,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "one-thousand-and-one-secrets",
     kind: "campaign",
     year: 2026,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "ألف سر وسر | سر الدواء",
       text: [
@@ -969,6 +987,10 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "qrta-social-emotional-learning",
     kind: "doc",
     year: 2025,
+    role: {
+      ar: "مشاركة في الإخراج، تصوير، مونتاج، تلوين",
+      en: "Co-director, cinematography, editing, colour",
+    },
     ar: {
       title: "أكاديمية الملكة رانيا | التعلم الاجتماعي الانفعالي",
       text: [
@@ -1002,6 +1024,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "khan-zaid-year-end",
     kind: "ad",
     year: 2024,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "خان زيد | إعلان نهاية السنة",
       text: ["إعلان نهاية السنة لخان زيد، مبني على لحظات صغيرة بين العائلة والأصدقاء."],
@@ -1031,6 +1054,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "khan-zaid-ramadan-2025",
     kind: "ad",
     year: 2025,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "خان زيد | رمضان 2025",
       text: ["إعلان رمضان 2025 لخان زيد: زينة الشهر ولمّة العائلة."],
@@ -1056,6 +1080,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "em-sherif-cafe-amman",
     kind: "ad",
     year: 2024,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "إم شريف كافيه | عمّان",
       text: [
@@ -1101,6 +1126,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
   "0726e43e-ff79-45cb-87d5-67c84daf3e64": {
     slug: "the-prisoner",
     kind: "short",
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "الأسير",
       text: ["فيلم درامي قصير من إخراج حمزة بني مصطفى، يعتمد على الوجوه والظل داخل مكان مغلق."],
@@ -1213,6 +1239,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "77-years-of-medicine",
     kind: "ad",
     year: 2024,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "77 عاماً من الدواء",
       text: [
@@ -1245,6 +1272,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
   "6187f0cd-ce4a-43e1-96fb-2cf585c17a1b": {
     slug: "i-am-omar",
     kind: "short",
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "أنا عمر",
       text: ["فيلم قصير من إخراج آية الطيطي."],
@@ -1272,6 +1300,10 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "bani-kinanah",
     kind: "doc",
     year: 2023,
+    role: {
+      ar: "مساعدة في الإخراج، تصوير، تلوين",
+      en: "Assistant director, cinematography, colour",
+    },
     ar: {
       title: "بني كنانة، جديلة حوران",
       text: [
@@ -1330,6 +1362,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "nemer-naffa",
     kind: "ad",
     year: 2025,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "نمر نفاع",
       text: [
@@ -1474,6 +1507,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "first-film",
     kind: "short",
     year: 2022,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "Yman Film",
       text: ["فيلم قصير مع يمان بسام."],
@@ -1530,6 +1564,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "simma-app",
     kind: "ad",
     year: 2022,
+    role: { ar: "مشاركة في الإخراج، تصوير", en: "Co-director, cinematography" },
     ar: {
       title: "تطبيق Simma",
       text: ["إعلان لتطبيق Simma على الهاتف، من الطلب إلى وصول الصندوق."],
@@ -1584,6 +1619,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "amal-dead-sea-pandemic",
     kind: "short",
     year: 2021,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "أمل | جائحة البحر الميت",
       text: ["فيلم قصير من عام 2021، بمشاركة ريم جواد ولين عثامنة."],
@@ -1712,6 +1748,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "you-seem-strange",
     kind: "short",
     year: 2021,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "تبدو غريباً",
       text: ["فيلم قصير مع بشرى صرايرة، بين شوارع المدينة وجدارياتها."],
@@ -1803,6 +1840,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "dar-al-saraya-museum",
     kind: "doc",
     year: 2021,
+    role: { ar: "تصوير", en: "Cinematography" },
     ar: {
       title: "متحف دار السرايا",
       text: ["وثائقي قصير عن متحف دار السرايا في إربد وقطعه الأثرية، بأصوات من يعرفون المكان."],

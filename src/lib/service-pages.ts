@@ -18,7 +18,7 @@ type ServicePage = { slug: string; works: string[] } & Record<ProfileLang, Text>
 export const SERVICE_PAGES: ServicePage[] = [
   {
     slug: "director-of-photography-jordan",
-    works: ["loccitane-dubai", "bakeer", "arafa", "em-sherif-cafe-amman"],
+    works: ["loccitane-dubai", "error-017", "arafa", "em-sherif-cafe-amman"],
     ar: {
       metaTitle: "مدير تصوير في الأردن (DOP) | أحمد حدّاد",
       description:
@@ -39,7 +39,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       factsTitle: "خبرة على الأرض",
       facts: [
         "مدير تصوير حملة L’Occitane en Provence في دبي، 2025",
-        "مدير تصوير «بكير»، اختيار رسمي في مهرجان AIU الكويت الدولي",
+        "مدير تصوير «عزوتي»، المركز الثاني في مسابقة الجزيرة الوثائقية 2022",
         "مدير تصوير «خطأ 017»، أفضل فيلم من منتور العربية",
         "كاميرات: Freefly Ember وNikon ZR وSony FX3",
       ],
@@ -65,7 +65,7 @@ export const SERVICE_PAGES: ServicePage[] = [
       factsTitle: "Experience on set",
       facts: [
         "DOP on the L’Occitane en Provence campaign in Dubai, 2025",
-        "DOP on Bakeer, official selection at the AIU Kuwait International Film Festival",
+        "DOP on Ezwitti, second prize at the Al Jazeera Documentary Competition 2022",
         "DOP on Error 017, Best Film, Mentor Arabia",
         "Cameras: Freefly Ember, Nikon ZR, Sony FX3",
       ],

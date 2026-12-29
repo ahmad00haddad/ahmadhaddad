@@ -29,7 +29,7 @@ export const PROFILE = {
       "عزوتي: المركز الثاني في مسابقة الجزيرة الوثائقية 2022",
       "فيلم السلامة المرورية: المركز الأول، فئة الشباب، Global Youth Coalition for Road Safety 2022",
       "خطأ 017: جائزة أفضل فيلم من منتور العربية",
-      "بكير (مدير تصوير ومونتير وملوّن): ترشيح رسمي في فئة الأفلام العربية القصيرة، واختيار رسمي في مهرجان AIU السينمائي الدولي في الكويت",
+      "بكير (تصوير ومونتاج وتلوين): ترشيح رسمي في فئة الأفلام العربية القصيرة، واختيار رسمي في مهرجان AIU السينمائي الدولي في الكويت",
     ],
   },
   en: {
@@ -44,7 +44,7 @@ export const PROFILE = {
       "Ezwitti: second prize, Al Jazeera Documentary Competition 2022",
       "Road safety film: first prize, Youth Category, Global Youth Coalition for Road Safety 2022",
       "Error 017: Best Film Award, Mentor Arabia",
-      "Bakeer (cinematographer, editor and colorist): official nomination, Arab Short Films category; official selection, AIU Kuwait International Film Festival",
+      "Bakeer (camera, editing and colour): official nomination, Arab Short Films category; official selection, AIU Kuwait International Film Festival",
     ],
   },
 } as const;
