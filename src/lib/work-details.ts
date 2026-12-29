@@ -242,12 +242,13 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     slug: "nas-irbid",
     kind: "series",
     year: 2026,
-    role: { ar: "إخراج وتصوير", en: "Director, cinematography" },
+    role: { ar: "إخراج وتصوير ومونتاج", en: "Director, cinematography, editing" },
     ar: {
       title: "ناس إربد",
       text: [
         "سلسلة وثائقية قصيرة عن أهل إربد، مهنهم وأماكنهم وذاكرتهم: خبّاز يشتغل على يديه منذ طفولته، عطارة مفتوحة منذ 1932، ومقهى يحفظ ذاكرة المدينة منذ 1941.",
         "كل حلقة شخص ومكان، بصوته ومن داخل محله.",
+        "بدأت السلسلة بفكرة من بسمة الذينات، وهي من تقدّمها. نختار الضيوف معاً، ثم تجلس بسمة معهم وأقف أنا خلف الكاميرا، وبعدها أعود بالحكاية إلى المونتاج واللون.",
       ],
     },
     en: {
@@ -255,6 +256,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
       text: [
         "A short documentary series about the people of Irbid, their trades, places and memory: a baker who has worked by hand since childhood, a herbalist’s shop open since 1932, and a café that has kept the city’s stories since 1941.",
         "Each episode is one person and one place, in their own voice.",
+        "The series began with an idea by Basma Althainat, who presents it. We choose the guests together; she sits with them while I stand behind the camera, then I take the story into the edit and the grade.",
       ],
     },
     videos: [
