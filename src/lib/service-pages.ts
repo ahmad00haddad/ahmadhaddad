@@ -151,7 +151,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         "تشغيل كاميرا للإعلانات والبرامج",
         "لقطات تكميلية (B-roll) في المدن والمواقع",
         "مطابقة الإعدادات واللون مع الكاميرا الأولى",
-        "معدات خاصة: Sony FX3 وNikon ZR وFreefly Ember وDJI",
+        "معداتي الخاصة: Sony FX3 وNikon ZR، وخبرة على Freefly Ember",
       ],
       factsTitle: "لماذا أنا",
       facts: [
@@ -177,7 +177,7 @@ export const SERVICE_PAGES: ServicePage[] = [
         "Camera operating for commercials and TV",
         "B-roll in cities and on location",
         "Settings and colour matched to your A camera",
-        "Own equipment: Sony FX3, Nikon ZR, Freefly Ember, DJI",
+        "Own equipment: Sony FX3 and Nikon ZR, plus experience with the Freefly Ember",
       ],
       factsTitle: "Why me",
       facts: [
