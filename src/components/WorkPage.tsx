@@ -19,7 +19,7 @@ export function workHead(slug: string, lang: ProfileLang) {
       path: `${prefix}/work/${slug}`,
       lang,
       title: `${title} | ${NAME[lang]}`,
-      description: text.join(" "),
+      description: text[0],
       alternates: { ar: `/work/${slug}`, en: `/en/work/${slug}` },
       // Facebook covers have no lasting public address, so those works share the site's image.
       image: main.facebook ? undefined : `https://i.ytimg.com/vi/${main.id}/hqdefault.jpg`,
