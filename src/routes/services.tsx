@@ -7,6 +7,7 @@ import { PageHero } from "@/components/PageHero";
 import { useContent } from "@/lib/use-settings";
 import { jsonLd, pageHead, personSchema, serviceSchema } from "@/lib/seo";
 import { loadForSsr } from "@/lib/ssr-content";
+import { ServiceLinks } from "@/components/ServicePage";
 
 export const Route = createFileRoute("/services")({
   loader: async () => ({ services: await loadForSsr<Service>("services") }),
@@ -65,6 +66,11 @@ function ServicesPage() {
             })}
           </div>
         )}
+
+        <section dir={isAr ? "rtl" : "ltr"} className="mt-16 text-start">
+          <h2 className="mb-5 font-title text-xl text-cream">{isAr ? "بالتفصيل" : "In detail"}</h2>
+          <ServiceLinks lang={isAr ? "ar" : "en"} />
+        </section>
 
         <section className="mt-20 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           <a

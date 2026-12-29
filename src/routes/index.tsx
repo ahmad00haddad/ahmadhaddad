@@ -21,6 +21,8 @@ import { Magnetic } from "@/components/MagneticButton";
 import { ElasticImage } from "@/components/ElasticImage";
 import { lightImage } from "@/lib/light-image";
 import { PhotoLightbox } from "@/components/PhotoLightbox";
+import { WorkLink, WorkPopup } from "@/components/WorkPopup";
+import { WORK_DETAILS } from "@/lib/work-details";
 
 
 function LogoItem({ c }: { c: any }) {
@@ -114,6 +116,9 @@ type WorkRow = {
 type ClientRow = { id: string; name: string; logo_url: string; url?: string | null };
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): { work?: string } => ({
+    work: typeof search.work === "string" && search.work ? search.work : undefined,
+  }),
   loader: async () => {
     const [works, clients] = await Promise.all([loadForSsr<WorkRow>("works"), loadForSsr<ClientRow>("clients")]);
     // Only the preview works are shown here, so keep the rest out of the page's HTML.
@@ -135,6 +140,7 @@ function HomePage() {
   const { t, i18n } = useTranslation();
   const isAr = i18n.language === "ar";
   const ssr = Route.useLoaderData();
+  const { work: popupId } = Route.useSearch();
   const { settings, loading: settingsLoading } = useSettings();
   const { rows: worksRows, loading: worksLoading } = useContent<WorkRow>("works", { publishedOnly: true, initial: ssr.works });
   const { rows: clientsRows } = useContent<ClientRow>("clients", { publishedOnly: true, initial: ssr.clients });
@@ -551,7 +557,7 @@ function HomePage() {
                         className="size-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-cinema/90 via-cinema/20 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-                      {!w.external_url && (
+                      {!w.external_url && !WORK_DETAILS[w.id] && (
                         <button
                           type="button"
                           onClick={() => setOpenPhoto(w)}
@@ -575,6 +581,13 @@ function HomePage() {
                       )}
                     </motion.div>
                   );
+                  if (WORK_DETAILS[w.id]) {
+                    return (
+                      <WorkLink key={w.id} id={w.id} host="/" className="elastic-press-soft block">
+                        {card}
+                      </WorkLink>
+                    );
+                  }
                   return w.external_url ? (
                     <a key={w.id} href={w.external_url} target="_blank" rel="noreferrer" className="elastic-press-soft">{card}</a>
                   ) : (
@@ -666,6 +679,8 @@ function HomePage() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <WorkPopup id={popupId} host="/" />
 
       <PhotoLightbox
         photo={openPhoto && { src: openPhoto.image_url, title: (isAr ? openPhoto.title : openPhoto.title_en || openPhoto.title) || "" }}

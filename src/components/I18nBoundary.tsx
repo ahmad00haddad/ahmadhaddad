@@ -1,13 +1,13 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { I18nextProvider, useTranslation } from "react-i18next";
 import { useRouterState } from "@tanstack/react-router";
-import globalI18n, { applyDir, enI18n, savedLang, visitorLang } from "@/i18n";
+import globalI18n, { applyDir, enI18n, isEnglishPath, savedLang, visitorLang } from "@/i18n";
 
 export function I18nBoundary({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   const [mounted, setMounted] = useState(false);
-  // On /en the address decides the language, not the visitor's saved choice.
-  const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });
+  // Under /en the address decides the language, not the visitor's saved choice.
+  const isEnglishPage = useRouterState({ select: (s) => isEnglishPath(s.location.pathname) });
 
   // Pages are served in Arabic; after hydration, switch to the visitor's language (avoids SSR mismatch).
   useEffect(() => {

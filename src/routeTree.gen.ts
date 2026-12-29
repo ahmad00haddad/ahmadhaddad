@@ -14,12 +14,18 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CvRouteImport } from './routes/cv'
 import { Route as EnRouteImport } from './routes/en'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedAdminStatsRouteImport } from './routes/_authenticated/admin-stats'
+import { Route as EnCvRouteImport } from './routes/en_.cv'
+import { Route as ServicesSlugRouteImport } from './routes/services_.$slug'
+import { Route as WorkSlugRouteImport } from './routes/work_.$slug'
+import { Route as EnServicesSlugRouteImport } from './routes/en_.services.$slug'
+import { Route as EnWorkSlugRouteImport } from './routes/en_.work.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -43,6 +49,11 @@ const AuthRoute = AuthRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CvRoute = CvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EnRoute = EnRouteImport.update({
@@ -75,30 +86,67 @@ const AuthenticatedAdminStatsRoute = AuthenticatedAdminStatsRouteImport.update({
   path: '/admin-stats',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const EnCvRoute = EnCvRouteImport.update({
+  id: '/en_/cv',
+  path: '/en/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services_/$slug',
+  path: '/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkSlugRoute = WorkSlugRouteImport.update({
+  id: '/work_/$slug',
+  path: '/work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnServicesSlugRoute = EnServicesSlugRouteImport.update({
+  id: '/en_/services/$slug',
+  path: '/en/services/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EnWorkSlugRoute = EnWorkSlugRouteImport.update({
+  id: '/en_/work/$slug',
+  path: '/en/work/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
   '/en': typeof EnRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin-stats': typeof AuthenticatedAdminStatsRoute
+  '/en/cv': typeof EnCvRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/en/services/$slug': typeof EnServicesSlugRoute
+  '/en/work/$slug': typeof EnWorkSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
   '/en': typeof EnRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/admin-stats': typeof AuthenticatedAdminStatsRoute
+  '/en/cv': typeof EnCvRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/work/$slug': typeof WorkSlugRoute
+  '/en/services/$slug': typeof EnServicesSlugRoute
+  '/en/work/$slug': typeof EnWorkSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,12 +155,18 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
+  '/cv': typeof CvRoute
   '/en': typeof EnRoute
   '/services': typeof ServicesRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/admin-stats': typeof AuthenticatedAdminStatsRoute
+  '/en_/cv': typeof EnCvRoute
+  '/services_/$slug': typeof ServicesSlugRoute
+  '/work_/$slug': typeof WorkSlugRoute
+  '/en_/services/$slug': typeof EnServicesSlugRoute
+  '/en_/work/$slug': typeof EnWorkSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,24 +175,36 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
+    | '/cv'
     | '/en'
     | '/services'
     | '/sitemap.xml'
     | '/work'
     | '/admin'
     | '/admin-stats'
+    | '/en/cv'
+    | '/services/$slug'
+    | '/work/$slug'
+    | '/en/services/$slug'
+    | '/en/work/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/about'
     | '/auth'
     | '/contact'
+    | '/cv'
     | '/en'
     | '/services'
     | '/sitemap.xml'
     | '/work'
     | '/admin'
     | '/admin-stats'
+    | '/en/cv'
+    | '/services/$slug'
+    | '/work/$slug'
+    | '/en/services/$slug'
+    | '/en/work/$slug'
   id:
     | '__root__'
     | '/'
@@ -146,12 +212,18 @@ export interface FileRouteTypes {
     | '/about'
     | '/auth'
     | '/contact'
+    | '/cv'
     | '/en'
     | '/services'
     | '/sitemap.xml'
     | '/work'
     | '/_authenticated/admin'
     | '/_authenticated/admin-stats'
+    | '/en_/cv'
+    | '/services_/$slug'
+    | '/work_/$slug'
+    | '/en_/services/$slug'
+    | '/en_/work/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -160,10 +232,16 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
+  CvRoute: typeof CvRoute
   EnRoute: typeof EnRoute
   ServicesRoute: typeof ServicesRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRoute
+  EnCvRoute: typeof EnCvRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  WorkSlugRoute: typeof WorkSlugRoute
+  EnServicesSlugRoute: typeof EnServicesSlugRoute
+  EnWorkSlugRoute: typeof EnWorkSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -201,6 +279,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cv': {
+      id: '/cv'
+      path: '/cv'
+      fullPath: '/cv'
+      preLoaderRoute: typeof CvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/en': {
@@ -245,6 +330,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminStatsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/en_/cv': {
+      id: '/en_/cv'
+      path: '/en/cv'
+      fullPath: '/en/cv'
+      preLoaderRoute: typeof EnCvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services_/$slug': {
+      id: '/services_/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work_/$slug': {
+      id: '/work_/$slug'
+      path: '/work/$slug'
+      fullPath: '/work/$slug'
+      preLoaderRoute: typeof WorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/services/$slug': {
+      id: '/en_/services/$slug'
+      path: '/en/services/$slug'
+      fullPath: '/en/services/$slug'
+      preLoaderRoute: typeof EnServicesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/en_/work/$slug': {
+      id: '/en_/work/$slug'
+      path: '/en/work/$slug'
+      fullPath: '/en/work/$slug'
+      preLoaderRoute: typeof EnWorkSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -267,10 +387,16 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
+  CvRoute: CvRoute,
   EnRoute: EnRoute,
   ServicesRoute: ServicesRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRoute,
+  EnCvRoute: EnCvRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  WorkSlugRoute: WorkSlugRoute,
+  EnServicesSlugRoute: EnServicesSlugRoute,
+  EnWorkSlugRoute: EnWorkSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

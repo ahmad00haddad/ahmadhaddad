@@ -14,6 +14,8 @@ import { track } from "@/lib/track";
 import { supabase } from "@/integrations/supabase/client";
 import { cachedQuery } from "@/lib/content-cache";
 import { lightImage } from "@/lib/light-image";
+import { WorkLink, WorkPopup } from "@/components/WorkPopup";
+import { WORK_DETAILS } from "@/lib/work-details";
 
 export const Route = createFileRoute("/work")({
   validateSearch: (search: Record<string, unknown>): { work?: string } => ({
@@ -105,7 +107,8 @@ function WorkPage() {
 
   // Deep link: ?work=<id> -> switch tab, open the letter or scroll to the work
   useEffect(() => {
-    if (!sharedId || !rows.length) return;
+    // Works with their own text and videos open in WorkPopup.
+    if (!sharedId || !rows.length || WORK_DETAILS[sharedId]) return;
     const target = rows.find((w) => w.id === sharedId);
     if (!target) return;
     setTab(target.category as Tab);
@@ -216,8 +219,9 @@ function WorkPage() {
               bentoClass = "col-span-2 md:col-span-2 md:row-span-1";
             }
             // A plain tag, not an inline component: that would remount every image on each render.
-            const Wrapper: any = link ? "a" : "div";
-            const linkProps = link ? { href: link, target: "_blank", rel: "noreferrer" } : {};
+            const hasPopup = !!WORK_DETAILS[w.id];
+            const Wrapper: any = hasPopup ? WorkLink : link ? "a" : "div";
+            const linkProps = hasPopup ? { id: w.id, host: "/work" } : link ? { href: link, target: "_blank", rel: "noreferrer" } : {};
             return (
               <div key={w.id} id={`work-${w.id}`} className={`relative ${bentoClass}`}>
               <Wrapper
@@ -468,6 +472,8 @@ function WorkPage() {
           </Magnetic>
         </section>
       </div>
+
+      <WorkPopup id={sharedId} host="/work" />
 
       <PhotoLightbox
         photo={openPhoto && { src: openPhoto.image_url, title: (isAr ? openPhoto.title : openPhoto.title_en || openPhoto.title) || "" }}

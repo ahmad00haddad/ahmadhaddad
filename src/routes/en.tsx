@@ -1,24 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { ExternalLink } from "lucide-react";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ServiceLinks } from "@/components/ServicePage";
+import { WorkGrid } from "@/components/WorkPage";
 import { PageHero } from "@/components/PageHero";
 import { ProfileFacts } from "@/components/ProfileFacts";
 import { EMAIL, PHONE, SHOWREEL_ID } from "@/lib/profile";
 import { jsonLd, pageHead, personSchema, profilePageSchema, showreelSchema, websiteSchema } from "@/lib/seo";
 import { loadForSsr } from "@/lib/ssr-content";
 import { useContent } from "@/lib/use-settings";
+import { workBySlug } from "@/lib/work-details";
 
 type Service = { id: string; title: string; title_en: string | null; description_en: string | null };
 
 const SELECTED_WORK = [
-  { title: "Men Can (UN Women)", kind: "Short documentary", url: "https://www.behance.net/gallery/256896647/-Men-Can" },
-  { title: "Rajaa (USAID)", kind: "Short documentary", url: "https://www.behance.net/gallery/206048153/Rajaa-USAID" },
-  { title: "Minecraft Education Documentary", kind: "Documentary", url: "https://www.behance.net/gallery/256292055/Minecraft-Education-Documentary" },
-  { title: "Ezwitti", kind: "Documentary", url: "https://www.behance.net/gallery/131010035/-Ezwitti" },
-  { title: "Bakeer", kind: "Short film", url: "https://www.behance.net/gallery/201461427/_" },
-  { title: "L'Occitane en Provence, Dubai", kind: "Commercial", url: "https://www.behance.net/gallery/239420949/loccitane" },
-  { title: "Astrolabe Matcha Campaign", kind: "Commercial", url: "https://www.behance.net/gallery/254729309/Astrolabe-Matcha-Campaign" },
-  { title: "Em Sherif Café Amman", kind: "Commercial", url: "https://www.behance.net/gallery/206884241/Em-Sherif-Cafe-Amman" },
-];
+  "men-can-un-women",
+  "rajaa-usaid",
+  "minecraft-education-documentary",
+  "ezwitti",
+  "bakeer",
+  "loccitane-dubai",
+  "astrolabe-matcha-campaign",
+  "em-sherif-cafe-amman",
+].flatMap((slug) => workBySlug(slug)?.details ?? []);
 
 export const Route = createFileRoute("/en")({
   loader: async () => ({ services: await loadForSsr<Service>("services") }),
@@ -56,24 +58,7 @@ function EnglishPage() {
 
         <section>
           <h2 className="text-3xl font-bold text-cream">Selected work</h2>
-          <ul className="mt-6 grid gap-3 md:grid-cols-2">
-            {SELECTED_WORK.map((w) => (
-              <li key={w.url}>
-                <a
-                  href={w.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="elastic-press-soft flex items-center justify-between gap-4 rounded-sm border border-cream/10 bg-[var(--surface)] p-5 transition-colors hover:border-cinema/60"
-                >
-                  <span>
-                    <span className="block text-lg text-cream">{w.title}</span>
-                    <span className="text-sm text-muted-foreground">{w.kind}</span>
-                  </span>
-                  <ExternalLink className="size-4 shrink-0 text-cinema" aria-hidden />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <WorkGrid works={SELECTED_WORK} lang="en" />
           <a
             href={`https://www.youtube.com/watch?v=${SHOWREEL_ID}`}
             target="_blank"
@@ -97,6 +82,14 @@ function EnglishPage() {
             </dl>
           </section>
         )}
+
+        <section>
+          <h2 className="mb-6 text-3xl font-bold text-cream">Work with me</h2>
+          <ServiceLinks lang="en" />
+          <Link to="/en/cv" className="mt-5 inline-block text-cream underline decoration-cinema underline-offset-4">
+            Read my CV
+          </Link>
+        </section>
 
         <section>
           <h2 className="text-3xl font-bold text-cream">Contact</h2>

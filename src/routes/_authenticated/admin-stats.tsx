@@ -25,6 +25,7 @@ const PAGE_NAMES: Record<string, string> = {
   "/about": "نبذة عني",
   "/services": "الخدمات والأسعار",
   "/contact": "تواصل",
+  "/cv": "السيرة الذاتية",
 };
 
 function tally<T>(rows: T[], key: (row: T) => string | null | undefined) {
@@ -206,6 +207,9 @@ function Table({ title, rows, format }: { title: string; rows: [string, number][
 
 const EVENT_LABEL: Record<string, string> = {
   letter_open: "قرأ رسالة",
+  work_open: "فتح عمل",
+  video_play: "شغّل فيديو",
+  cv_open: "فتح السيرة الذاتية",
   share: "شارك",
   shared_link_visit: "دخل من رابط مشارك إلى",
 };

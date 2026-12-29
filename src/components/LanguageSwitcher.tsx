@@ -1,18 +1,19 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
-import globalI18n, { applyDir, saveLang } from "@/i18n";
+import globalI18n, { applyDir, isEnglishPath, saveLang } from "@/i18n";
 import { Globe } from "lucide-react";
 
 export function LanguageSwitcher() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const isEnglishPage = useRouterState({ select: (s) => s.location.pathname.replace(/\/$/, "") === "/en" });
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   const toggle = () => {
-    if (isEnglishPage) {
+    if (isEnglishPath(pathname)) {
       // Saved first: leaving /en makes I18nBoundary read the saved language again.
       saveLang("ar");
       globalI18n.changeLanguage("ar");
-      navigate({ to: "/" });
+      // The Arabic page has the same address without /en.
+      navigate({ to: pathname.replace(/^\/en/, "") || "/" });
       return;
     }
     const next = globalI18n.language === "ar" ? "en" : "ar";

@@ -40,6 +40,7 @@ export function Footer() {
             <li><Link to="/work" className="hover:text-foreground">{t("nav.work")}</Link></li>
             <li><Link to="/services" className="hover:text-foreground">{t("nav.services")}</Link></li>
             <li><Link to="/contact" className="hover:text-foreground">{t("nav.contact")}</Link></li>
+            <li><Link to={isAr ? "/cv" : "/en/cv"} className="hover:text-foreground">{isAr ? "السيرة الذاتية" : "CV"}</Link></li>
             <li><Link to="/en" lang="en" className="hover:text-foreground">English</Link></li>
           </ul>
         </div>

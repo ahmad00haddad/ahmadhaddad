@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { motion, useInView, animate, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
@@ -9,7 +9,10 @@ import { lightImage } from "@/lib/light-image";
 import { ProfileFacts } from "@/components/ProfileFacts";
 import { jsonLd, pageHead, personSchema, profilePageSchema, websiteSchema } from "@/lib/seo";
 import { useSettings } from "@/lib/use-settings";
-import type { ReactNode } from "react";
+import type { MouseEvent, ReactNode } from "react";
+import { CvView } from "@/components/CvView";
+import { Modal } from "@/components/Modal";
+import { track } from "@/lib/track";
 
 const TYPING_SPEED = 0.015; // seconds per character
 
@@ -221,6 +224,7 @@ function AboutPage() {
   const { settings, loading: settingsLoading } = useSettings();
   const a = settings.about;
   const [cvMenuOpen, setCvMenuOpen] = useState(false);
+  const [cvOpen, setCvOpen] = useState(false);
 
   const splitParas = (s?: string) => (s ? s.split(/\n\s*\n/).filter(Boolean) : []);
 
@@ -237,7 +241,13 @@ function AboutPage() {
   const img2 = a.image2_url;
   const img3 = a.image3_url;
   // Language-specific CVs shipped in /public/cv (replaces the old admin-uploaded cv_url / asset).
-  const cvUrl = isAr ? "/cv/Ahmad_Haddad_CV_AR.pdf" : "/cv/Ahmad_Haddad_CV_EN.pdf";
+  // A plain click reads the CV here; "open in new tab" and search engines get its own page.
+  const openCv = (e: MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    setCvOpen(true);
+    track("cv_open", { title: isAr ? "عربي" : "English" });
+  };
   const cvTitle = (isAr ? a.cv_title_ar : a.cv_title_en) || t("about.cv_title");
   const cvSub = (isAr ? a.cv_sub_ar : a.cv_sub_en) || t("about.cv_sub");
   const studioName = a.studio_name || "Faii House";
@@ -348,13 +358,22 @@ function AboutPage() {
               <span className="eyebrow">{isAr ? "السيرة الذاتية" : "Curriculum Vitae"}</span>
               <h2 className="mt-2 font-title text-2xl text-cream">{cvTitle}</h2>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{cvSub}</p>
-              <div className="relative mt-5 inline-block">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <Link
+                to={isAr ? "/cv" : "/en/cv"}
+                onClick={openCv}
+                className="elastic-press inline-flex items-center gap-2 rounded-full bg-[var(--cinema)] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
+              >
+                <FileText className="size-3.5" />
+                {isAr ? "اقرأ السيرة" : "Read the CV"}
+              </Link>
+              <div className="relative inline-block">
                 <button
                   type="button"
                   onClick={() => setCvMenuOpen((v) => !v)}
                   aria-haspopup="menu"
                   aria-expanded={cvMenuOpen}
-                  className="elastic-press inline-flex items-center gap-2 rounded-full bg-[var(--cinema)] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
+                  className="elastic-press inline-flex items-center gap-2 rounded-full border border-cream/25 px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
                 >
                   <Download className="size-3.5" />
                   {t("about.cv_download")}
@@ -394,11 +413,12 @@ function AboutPage() {
                 )}
                 </AnimatePresence>
               </div>
+              </div>
             </div>
-            <a
-              href={cvUrl}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              to={isAr ? "/cv" : "/en/cv"}
+              onClick={openCv}
+              aria-label={isAr ? "اقرأ السيرة الذاتية" : "Read the CV"}
               className="elastic-press-soft group relative block h-44 w-32 shrink-0 overflow-hidden rounded-sm border border-[var(--ink)]/30 bg-[var(--cream)] md:h-52 md:w-40 shadow-[inset_0_0_20px_rgba(0,0,0,0.1)]"
             >
               <div className="absolute inset-0 p-3 md:p-4 opacity-60 transition-opacity duration-500 group-hover:opacity-100">
@@ -417,13 +437,13 @@ function AboutPage() {
               <div className="absolute inset-0 grid place-items-center">
                 <div className="flex flex-col items-center gap-1.5 drop-shadow-md">
                   <FileText className="size-7 text-[var(--cinema)]" />
-                  <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--ink)] bg-[var(--cream)]/80 px-1 rounded">CV.pdf</span>
+                  <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--ink)] bg-[var(--cream)]/80 px-1 rounded">CV</span>
                 </div>
               </div>
               <div className="absolute inset-0 z-[2] bg-[var(--ink)]/0 opacity-0 transition-all duration-300 group-hover:bg-[var(--ink)]/5">
                 <ExternalLink className="size-4 text-[var(--ink)] absolute top-2 right-2" />
               </div>
-            </a>
+            </Link>
           </motion.section>
 
           {/* Studio / Team — photo of the creative team */}
@@ -459,6 +479,12 @@ function AboutPage() {
 
         </div>
       </div>
+
+      <Modal open={cvOpen} onClose={() => setCvOpen(false)} label={isAr ? "السيرة الذاتية" : "CV"} isAr={isAr}>
+        <div className="p-5 sm:p-10">
+          <CvView lang={isAr ? "ar" : "en"} heading="h2" />
+        </div>
+      </Modal>
     </>
   );
 }

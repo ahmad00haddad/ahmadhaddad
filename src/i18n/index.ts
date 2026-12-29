@@ -5,6 +5,8 @@ import en from "./en.json";
 
 export const SUPPORTED_LANGS = ["ar", "en"] as const;
 export type Lang = (typeof SUPPORTED_LANGS)[number];
+/** Addresses under /en are always English, whatever language the visitor saved. */
+export const isEnglishPath = (pathname: string) => /^\/en(\/|$)/.test(pathname);
 /** Holds only a language the visitor picked with the switch button. */
 export const LANG_CHOICE_KEY = "haddad-lang-choice";
 
