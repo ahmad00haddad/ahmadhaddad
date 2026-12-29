@@ -684,8 +684,8 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     kind: "short",
     year: 2024,
     role: {
-      ar: "مساعدة في إدارة التصوير، تصوير، مونتاج، تلوين",
-      en: "Assistant to the director of photography, camera, editing, colour",
+      ar: "إدارة التصوير مع يمان عزايزة، مونتاج، تلوين",
+      en: "Director of photography with Yaman Azaizeh, editing, colour",
     },
     ar: {
       title: "بكير",
@@ -704,11 +704,13 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
     credits: {
       ar: [
         "كتابة وإخراج: إيثار خطاطبة",
+        "إدارة التصوير: يمان عزايزة، أحمد حدّاد",
         "إنتاج: نعماني للإنتاج الفني",
         "تنفيذ: Faii House بالتعاون مع موج ستوديو",
       ],
       en: [
         "Written and directed by Ithar Khatatbeh",
+        "Directors of photography: Yaman Azaizeh, Ahmad Haddad",
         "Production: Noamani Art Production",
         "Executed by Faii House with Mouj Studio",
       ],
@@ -1604,6 +1606,7 @@ export const WORK_DETAILS: Record<string, WorkDetails> = {
         "A short film that won Best Film from Mentor Arabia, and was a winner at the Plural+ Youth Video Festival, the United for Film Peace Festival and the Marrakech International Film Festival.",
       ],
     },
+    credits: { ar: ["إخراج: بيان أبو طعيمة"], en: ["Director: Bayan Abu Tuaimah"] },
     videos: [
       {
         id: "5Dp6YjG-3T0",
