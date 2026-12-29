@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSettings, type AllSettings } from "@/lib/use-settings";
+import { ChangePassword } from "@/components/ChangePassword";
 import { MediaUploader } from "@/components/MediaUploader";
 import { clearContentCache } from "@/lib/content-cache";
 import { toast } from "sonner";
@@ -9,7 +10,7 @@ import {
   Plus, Trash2, LogOut, Save, Pencil, X, Aperture, Camera,
   Settings, Image as ImageIcon, FileText, Briefcase,
   MessageSquare, Building2, Phone, Film, Loader2,
-  Search, Eye, EyeOff, ExternalLink,
+  Search, Eye, EyeOff, ExternalLink, Lock,
 } from "lucide-react";
 
 export const Route = createFileRoute("/_authenticated/admin")({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
 
 type TabKey =
   | "general" | "hero" | "about" | "stats" | "services"
-  | "works" | "testimonials" | "clients" | "contact";
+  | "works" | "testimonials" | "clients" | "contact" | "password";
 
 const TABS: { key: TabKey; label: string; Icon: any }[] = [
   { key: "general", label: "العام", Icon: Settings },
@@ -31,6 +32,7 @@ const TABS: { key: TabKey; label: string; Icon: any }[] = [
   { key: "testimonials", label: "الآراء", Icon: MessageSquare },
   { key: "clients", label: "العملاء", Icon: Building2 },
   { key: "contact", label: "التواصل", Icon: Phone },
+  { key: "password", label: "كلمة السر", Icon: Lock },
 ];
 
 function AdminPage() {
@@ -92,6 +94,7 @@ function AdminPage() {
         {tab === "works" && <WorksTab />}
         {tab === "testimonials" && <TestimonialsTab />}
         {tab === "clients" && <ClientsTab />}
+        {tab === "password" && <ChangePassword />}
       </div>
     </div>
   );

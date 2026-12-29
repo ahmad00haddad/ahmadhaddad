@@ -1,9 +1,9 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { useServerFn } from "@tanstack/react-start";
 import { Aperture, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
-import { ADMIN_EMAIL, ensureAdminUser } from "@/lib/admin.functions";
+
+const ADMIN_EMAIL = "admin@haddad.app";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -14,7 +14,6 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const bootstrap = useServerFn(ensureAdminUser);
   const [username, setUsername] = useState("admin");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -33,12 +32,7 @@ function AuthPage() {
     setError(null);
     try {
       const email = username === "admin" ? ADMIN_EMAIL : username;
-      let res = await supabase.auth.signInWithPassword({ email, password });
-      if (res.error && username === "admin") {
-        // Bootstrap admin on first run, then retry
-        await bootstrap();
-        res = await supabase.auth.signInWithPassword({ email, password });
-      }
+      const res = await supabase.auth.signInWithPassword({ email, password });
       if (res.error) throw res.error;
       navigate({ to: "/admin", replace: true });
     } catch (err: any) {
@@ -114,10 +108,6 @@ function AuthPage() {
               {loading ? "..." : "Sign in"}
             </button>
           </form>
-
-          <p className="mt-6 text-[10px] uppercase tracking-[0.2em] opacity-70">
-            admin / admin12345
-          </p>
         </div>
       </div>
     </div>
