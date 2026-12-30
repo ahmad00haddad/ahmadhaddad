@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { motion, useInView, animate, AnimatePresence, useScroll, useTransform, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
+import { motion, useInView, animate, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowRight,
-  Film,
   Linkedin,
   Instagram,
   Facebook,
@@ -162,9 +161,16 @@ function HomePage() {
   const [marqueeSpeed, setMarqueeSpeed] = useState(1);
   const trackRef = useRef<HTMLDivElement>(null);
   
-  const { scrollY } = useScroll();
-  const sprocketOffset = useTransform(scrollY, [0, 1000], [0, -250]);
-  const sprocketOffsetString = useTransform(sprocketOffset, (val) => `${val}px`);
+  // Play from script: React does not put `muted` in the server HTML, so autoplay alone is unreliable.
+  const loopRef = useRef<HTMLVideoElement>(null);
+  const reduceMotion = useReducedMotion();
+  useEffect(() => {
+    const v = loopRef.current;
+    if (!v) return;
+    if (reduceMotion || reelOpen) return v.pause();
+    v.muted = true;
+    v.play().catch(() => {});
+  }, [reduceMotion, reelOpen]);
 
   useEffect(() => {
     let raf: number;
@@ -205,283 +211,93 @@ function HomePage() {
   }, [marqueeSpeed]);
 
   const previewWorks = worksRows.slice(0, 3);
-  const portrait = settings.hero.portrait_url;
-  const strip = [0, 1, 2].map((i) => settings.hero.strip_images?.[i] || "");
-  const brandTag = isAr
-    ? `${settings.brand.name_ar} · ${settings.brand.tagline_ar}`
-    : "HADDAD · CINEMATOGRAPHER";
-  const heroTitle = (isAr ? settings.hero.title_ar : settings.hero.title_en)
-    || `${t("home.hero_title_a")} ${t("home.hero_title_b")}`;
-  const heroSubtitle = (isAr ? settings.hero.subtitle_ar : settings.hero.subtitle_en)
-    || t("home.hero_tagline");
-
-  // Clearing the Arabic statement hides it in both languages.
-  const hasWords = (line?: string) => /\p{L}/u.test(line ?? "");
-  const { big_a_ar, big_b_ar, big_a_en, big_b_en } = settings.hero;
-  const statement = [big_a_ar, big_b_ar].some(hasWords)
-    ? (isAr ? [big_a_ar, big_b_ar] : [big_a_en, big_b_en]).filter(hasWords)
-    : [];
-
-  // Interactive Lens State
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    mouseX.set(x);
-    mouseY.set(y);
-  };
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-  const springConfig = { damping: 30, stiffness: 100, mass: 0.5 };
-  const portraitX = useSpring(useTransform(mouseX, [-0.5, 0.5], [-25, 25]), springConfig);
-  const portraitY = useSpring(useTransform(mouseY, [-0.5, 0.5], [-25, 25]), springConfig);
-  const lensRotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), springConfig);
-  const lensRotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), springConfig);
-
   return (
     <>
-      {/* ============ CINEMATIC HERO — fits viewport exactly ============ */}
+      {/* ============ HERO — showreel loop first, identity band under it ============ */}
       <section
         dir="ltr"
-        className="bg-[var(--ink)] p-3 md:p-4 lg:[height:calc(100svh-65px)]"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
+        className="bg-[var(--ink)] p-3 md:p-4"
       >
         <div
-          className="relative grid h-full grid-cols-1 overflow-hidden rounded-sm lg:grid-cols-[1fr_300px]"
-          style={{ backgroundColor: "var(--cinema)", perspective: 1200 }}
+          dir={isAr ? "rtl" : "ltr"}
+          className="relative flex flex-col overflow-hidden rounded-sm"
+          style={{ backgroundColor: "var(--cinema)" }}
         >
-          {/* Heavy grain overlay */}
           <div className="grain-layer" />
 
-          {/* ============ LEFT: red canvas ============ */}
-          <div className="relative z-[2] flex flex-col justify-between p-5 md:p-10">
-            {/* top nav row */}
-            <div className="flex items-center justify-between gap-4">
-              <span className="text-[12px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]">
-                {brandTag}
-              </span>
-              <div className="hidden items-center gap-5 text-[12px] font-bold uppercase tracking-[0.3em] text-[var(--cream)]/90 md:flex">
-                <span>{t("home.hero_top_label")}</span>
-                <span className="h-px w-20 bg-[var(--cream)]/40" />
-                <Link to="/services" className="elastic-press hover:opacity-70">
-                  {t("home.hero_nav_a")}
-                </Link>
-                <Link to="/work" className="elastic-press hover:opacity-70">
-                  {t("home.hero_nav_b")}
-                </Link>
-              </div>
-            </div>
+          {/* The loop: muted, anamorphic shots only, always shown at its full 2.4:1 frame */}
+          <div className="relative z-[2] aspect-[12/5] w-full overflow-hidden bg-black">
+            <video
+              ref={loopRef}
+              src="/hero-loop.mp4"
+              poster="/hero-poster.webp"
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              aria-hidden="true"
+              className="absolute inset-0 size-full object-cover"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--ink)]/85 via-[var(--ink)]/15 to-transparent"
+              aria-hidden="true"
+            />
+            <h1
+              className={`absolute bottom-2 start-4 text-[var(--cream)] md:bottom-7 md:start-10 ${
+                isAr
+                  ? "font-arabic text-[clamp(2.25rem,7vw,6.5rem)] leading-none"
+                  : "font-display text-[clamp(1.75rem,7vw,6rem)] font-bold leading-none"
+              }`}
+            >
+              {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
+            </h1>
+          </div>
 
-            {/* middle: title left + aperture right */}
-            <div className="grid flex-1 grid-cols-1 items-center gap-6 py-6 md:grid-cols-[1.05fr_1fr]">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8 }}
-                className="text-[var(--cream)]"
-                dir={isAr ? "rtl" : "ltr"}
-              >
-                <h1
-                  className={
-                    isAr
-                      ? "font-arabic text-[clamp(3rem,8vw,7rem)] leading-[0.95] tracking-tight"
-                      : "font-display text-[clamp(2rem,11vw,3rem)] font-bold leading-none md:text-[5.5vw] lg:text-[clamp(2.5rem,calc(7.5vw-2.2rem),7rem)]"
-                  }
-                >
-                  <span className="mb-3 block text-[clamp(1.1rem,2.2vw,1.75rem)] leading-tight tracking-normal">
-                    {isAr ? "أحمد حدّاد" : "Ahmad Haddad"}
-                  </span>
-                  {heroTitle}
-                </h1>
-                <p className="mt-5 max-w-md text-xs leading-relaxed text-[var(--cream)]/90 md:text-sm">
-                  {heroSubtitle}
-                </p>
+          <div className="relative z-[2] flex shrink-0 items-center justify-between gap-6 px-5 py-5 text-[var(--cream)] md:px-10">
+            <div className="flex w-full flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+              <p className="text-xl font-bold md:text-2xl">{t("home.hero_role")}</p>
+              <p className="mt-1 text-sm text-[var(--cream)]/90 md:text-base">{t("home.hero_place")}</p>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() => setReelOpen(true)}
-                  className="elastic-press mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--cream)] px-5 py-2.5 text-xs font-bold text-[var(--ink)]"
+                  className="elastic-press inline-flex items-center gap-2 rounded-full bg-[var(--cream)] px-5 py-2.5 text-xs font-bold text-[var(--ink)]"
                 >
                   <Play className="size-3.5 fill-current" /> {t("home.showreel_cta")}
                 </button>
-              </motion.div>
-
-              {/* aperture / lens disc with portrait inside */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.85, rotate: -6 }}
-                animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                transition={{ duration: 1, delay: 0.2 }}
-                style={{ rotateX: lensRotateX, rotateY: lensRotateY }}
-                className="relative mx-auto aspect-square w-full max-w-[340px] md:max-w-[420px] lg:max-w-[480px] transform-gpu"
-              >
-                <div className="absolute inset-0 rounded-full border-[10px] border-[var(--ink)]/15" />
-                <div className="absolute inset-4 rounded-full border border-dashed border-[var(--ink)]/35" />
-                <div className="absolute inset-10 overflow-hidden rounded-full ring-2 ring-[var(--ink)]/35">
-                  {settingsLoading ? (
-                    <ImgLoader />
-                  ) : portrait ? (
-                    <>
-                      <motion.img
-                        style={{ x: portraitX, y: portraitY, scale: 1.15 }}
-                        src={lightImage(portrait)}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover grayscale-[0.4]"
-                      />
-                      <div className="absolute inset-0 bg-[var(--cinema)]/45 mix-blend-multiply" />
-                      <div className="grain-layer" style={{ opacity: 0.5 }} />
-                    </>
-                  ) : (
-                    <ImgLoader />
-                  )}
-                </div>
-              </motion.div>
-            </div>
-
-            {/* Optional big statement from the admin panel; hidden unless it has real words. */}
-            {statement.length > 0 && (
-              <motion.h2
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.15 }}
-                dir={isAr ? "rtl" : "ltr"}
-                className={
-                  isAr
-                    ? "font-arabic text-[clamp(2.4rem,7.5vw,6.5rem)] leading-[0.95] text-[var(--cream)]"
-                    : "font-display text-[clamp(2.2rem,7vw,6rem)] font-bold leading-none text-[var(--cream)]"
-                }
-              >
-                {statement.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
-              </motion.h2>
-            )}
-          </div>
-
-          {/* ============ RIGHT: real 35mm filmstrip ============ */}
-          <motion.aside
-            className="relative z-[2] hidden h-full flex-col filmstrip-vertical p-3 lg:flex"
-            style={{ "--sprocket-offset": sprocketOffsetString } as any}
-          >
-            {/* top: capture now */}
-            <div className="mb-3 flex items-center justify-between px-3">
-              <Magnetic strength={0.12} radius={80}>
                 <Link
                   to="/contact"
-                  className="elastic-press inline-block rounded-full bg-[var(--ink)] px-5 py-2 text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--cream)]"
+                  className="elastic-press inline-block rounded-full border border-[var(--cream)] px-5 py-[9px] text-xs font-bold text-[var(--cream)]"
                 >
                   {t("home.capture_now")}
                 </Link>
-              </Magnetic>
-            </div>
-
-            {/* 3 stacked frames, uniform sizing */}
-            <div className="flex min-h-0 flex-1 flex-col px-3">
-              {strip.map((src: string, i: number) => (
-                <div key={i} className="flex min-h-0 flex-1 flex-col">
-                  <div className="sprocket-row shrink-0" />
-                  <motion.div
-                    initial={{ opacity: 0, y: 16 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, delay: 0.1 * i }}
-                    className="relative min-h-0 flex-1 overflow-hidden rounded-[2px] bg-[var(--ink)]"
-                  >
-                    {settingsLoading ? (
-                      <ImgLoader />
-                    ) : src ? (
-                      <>
-                        <ElasticImage
-                          src={lightImage(src)}
-                          alt=""
-                          loading="lazy"
-                          className="absolute inset-0 size-full object-cover object-center"
-                        />
-                        <div className="grain-layer" style={{ opacity: 0.4 }} />
-                      </>
-                    ) : (
-                      <ImgLoader />
-                    )}
-                  </motion.div>
-                  {i === strip.length - 1 && <div className="sprocket-row shrink-0" />}
-                </div>
-              ))}
-            </div>
-
-            {/* footer: contact + socials */}
-            <div className="mt-3 border-t border-[var(--ink)]/15 px-3 pt-3">
-              <div className="flex items-center gap-2">
-                <span className="grid size-7 place-items-center rounded-sm border border-[var(--ink)]/40 text-[var(--ink)]">
-                  <Film className="size-3.5" />
-                </span>
-                <div className="leading-tight">
-                  <div className="text-[13px] font-bold text-[var(--ink)]">
-                    {t("home.contact_for")}
-                  </div>
-                  <div className="text-[12px] font-bold uppercase tracking-[0.25em] text-[var(--ink)]/70">
-                    {t("home.collab")}
-                  </div>
-                </div>
               </div>
-              <div className="mt-2 flex items-center gap-2">
-              {[
-                { Icon: Linkedin, href: "https://www.linkedin.com/in/ahmad00haddad/" },
-                { Icon: Instagram, href: "https://www.instagram.com/ahmad00haddad/" },
-                { Icon: Facebook, href: "https://www.facebook.com/ahmad00haddad/" },
-                { Icon: Youtube, href: "https://www.youtube.com/@ahmad00haddad" },
-              ].map(({ Icon, href }, i) => (
-                <Magnetic key={i} strength={0.15} radius={60}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="elastic-press grid size-8 place-items-center rounded-full bg-[var(--ink)] text-[var(--cream)]"
-                  >
-                    <Icon className="size-3.5" />
-                  </a>
-                </Magnetic>
-              ))}
+              <div className="flex items-center gap-2.5">
+                {[
+                  { Icon: Linkedin, name: "LinkedIn", href: "https://www.linkedin.com/in/ahmad00haddad/" },
+                  { Icon: Instagram, name: "Instagram", href: "https://www.instagram.com/ahmad00haddad/" },
+                  { Icon: Facebook, name: "Facebook", href: "https://www.facebook.com/ahmad00haddad/" },
+                  { Icon: Youtube, name: "YouTube", href: "https://www.youtube.com/@ahmad00haddad" },
+                ].map(({ Icon, name, href }) => (
+                  <Magnetic key={name} strength={0.15} radius={60}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={name}
+                      className="elastic-press grid size-8 place-items-center rounded-full bg-[var(--ink)] text-[var(--cream)]"
+                    >
+                      <Icon className="size-3.5" />
+                    </a>
+                  </Magnetic>
+                ))}
+              </div>
               </div>
             </div>
-          </motion.aside>
-        </div>
-      </section>
-
-      {/* ============ SHOWREEL ============ */}
-      <section className="bg-[var(--ink)] px-6 py-16 text-center">
-        <div className="mx-auto max-w-xl">
-          <span className="eyebrow">
-            {t("home.showreel_title")}
-          </span>
-          <button
-            type="button"
-            onClick={() => setReelOpen(true)}
-            aria-label={t("home.showreel_cta")}
-            className="group mt-5 block w-full"
-          >
-            <span className="relative block overflow-hidden rounded-sm">
-              <img
-                src="/showreel.webp"
-                alt={t("home.showreel_title")}
-                width={2000}
-                height={831}
-                loading="lazy"
-                decoding="async"
-                className="h-auto w-full transition-transform duration-700 group-hover:scale-[1.03]"
-              />
-              {/* Soft edges so the frame sits in the page background. */}
-              <span className="pointer-events-none absolute inset-0 shadow-[inset_0_0_28px_8px_var(--ink)]" />
-            </span>
-            <span className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[var(--cream)] transition-colors group-hover:text-[var(--cinema)]">
-              <Play className="size-3 fill-current" /> {t("home.showreel_cta")}
-              <span className="opacity-50" dir="ltr">· 1:01</span>
-            </span>
-          </button>
+          </div>
         </div>
       </section>
 
