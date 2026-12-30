@@ -220,7 +220,7 @@ function HomePage() {
       >
         <div
           dir={isAr ? "rtl" : "ltr"}
-          className="relative flex flex-col overflow-hidden rounded-sm"
+          className="relative flex flex-col overflow-hidden rounded-sm lg:mx-auto lg:max-w-[max(760px,calc((100svh-216px)*2.4))]"
           style={{ backgroundColor: "var(--cinema)" }}
         >
           <div className="grain-layer" />
